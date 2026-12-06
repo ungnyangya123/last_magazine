@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APPLE BROWNING: RE-VERIFIED — 사과 갈변 재검증 탐구 웹진</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F6F4EE',
+                        forest: '#1A3C2B',
+                        forestLight: '#28523F',
+                        muted: '#5C665E',
+                        borderLine: '#DCD8CC',
+                        accentBrown: '#8C6239',
+                        waterTint: '#EBF3F5',
+                        sageSwatch: '#C6CEB8',
+                        mistyMossSwatch: '#A7AC8E'
+                    },
+                    fontFamily: {
+                        serifEn: ['"Playfair Display"', 'serif'],
+                        serifKo: ['"Noto Serif KR"', 'serif'],
+                        sans: ['"Inter"', '"Noto Sans KR"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F6F4EE;
+            color: #1A3C2B;
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            word-break: keep-all;
+        }
+        .editorial-title {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+        }
+        .eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #8C6239;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-paper text-forest selection:bg-forest selection:text-paper">
+
+    <main class="max-w-[680px] mx-auto px-5 sm:px-8 py-10 sm:py-16">
+
+        <!-- COVER / HEADER SECTION -->
+        <header class="pb-12 border-b border-borderLine">
+            <div class="eyebrow mb-4">AN EDITORIAL EXPLORATION / 01</div>
+            
+            <h1 class="editorial-title text-5xl sm:text-6xl font-bold text-forest mb-5">
+                THE SCIENCE<br>
+                OF<br>
+                BROWNING
+            </h1>
+
+            <p class="text-accentBrown font-serifKo text-lg sm:text-xl font-semibold mb-4">
+                사과는 왜 갈색으로 변할까? — 물의 산소 차단 재검증 탐구
+            </p>
+
+            <div class="h-px w-full bg-borderLine my-6"></div>
+
+            <div class="bg-white border-l-4 border-accentBrown rounded-r-lg p-4 sm:p-5 mb-5 shadow-sm">
+                <div class="text-[11px] font-bold tracking-wider uppercase text-accentBrown mb-1">
+                    BEFORE WE START · 한눈에 보는 갈변
+                </div>
+                <p class="text-sm sm:text-base font-medium text-forest leading-relaxed">
+                    본격적인 탐구를 시작하기에 앞서, <strong>갈변은 쉽게 사과랑 공기랑 놀다가 부딪히면서 꼬질꼬질하게 변하는 현상</strong>입니다.
+                </p>
+            </div>
+
+            <p class="text-sm sm:text-base leading-relaxed text-[#2C3A33]">
+                이전 실험에서 확인했던 결과를 더욱 확실하게 증명하기 위해 설계한 <strong>3시간 정밀 재검증 기록</strong>입니다. 
+                어려운 과학 용어 대신 눈으로 직접 확인한 색상 데이터(Color Picker 측정)와 시간대별 변화를 통해 물이 사과의 갈변을 어떻게 막아주는지 명쾌하게 풀어냈습니다.
+            </p>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+                <a href="#color-picker-section" class="inline-flex items-center gap-2 px-5 py-3 border border-forest text-xs font-semibold tracking-widest uppercase hover:bg-forest hover:text-paper transition-colors rounded">
+                    <span>색상 측정 결과 보기</span>
+                    <span>→</span>
+                </a>
+                <a href="#timeline-section" class="inline-flex items-center gap-2 px-5 py-3 bg-white border border-borderLine text-xs font-semibold tracking-widest uppercase hover:border-forest transition-colors rounded">
+                    <span>3시간 관찰 기록</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- INTRODUCTION & BACKGROUND -->
+        <section class="py-12 border-b border-borderLine">
+            <div class="eyebrow mb-2">PAGE 02 / INTRODUCTION &amp; BACKGROUND</div>
+            <h2 class="editorial-title text-3xl sm:text-4xl font-bold mb-6">INTRODUCTION</h2>
+
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold mb-2">이전 탐구에서 이어진 재검증 실험</h3>
+                    <p class="text-sm sm:text-base leading-relaxed text-[#2C3A33]">
+                        앞서 진행했던 1차 탐구에서 <strong>"습도가 높은 환경에서는 산화가 덜 일어난다"</strong>는 사실을 발견했습니다. 
+                        이번 실험은 그 결과가 우연이 아님을 더욱 확실하게 검증하기 위해, 사과 단면이 물에 완전히 잠기도록 뒤집어 넣고 10분부터 3시간까지 촘촘하게 추적 관찰한 후속 탐구입니다.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-borderLine rounded-lg p-5">
+                    <div class="text-xs font-semibold tracking-wider text-muted uppercase mb-3">
+                        MEASURED ENVIRONMENT · 통제된 실내 측정 조건
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="p-3 bg-paper rounded border border-borderLine/60">
+                            <div class="text-[11px] text-muted mb-1">실험 시작 시각</div>
+                            <div class="text-lg sm:text-xl font-bold text-forest">19:14</div>
+                        </div>
+                        <div class="p-3 bg-paper rounded border border-borderLine/60">
+                            <div class="text-[11px] text-muted mb-1">실내 온도</div>
+                            <div class="text-lg sm:text-xl font-bold text-forest">24.2°C</div>
+                        </div>
+                        <div class="p-3 bg-paper rounded border border-borderLine/60">
+                            <div class="text-[11px] text-muted mb-1">상대 습도</div>
+                            <div class="text-lg sm:text-xl font-bold text-forest">53%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white border border-borderLine rounded-lg p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold px-2.5 py-0.5 bg-paper border border-borderLine rounded text-forest">LEFT PLATE · 공기 노출</span>
+                        </div>
+                        <h4 class="font-bold text-base mb-1.5">빈 접시 위의 사과</h4>
+                        <p class="text-sm text-[#2C3A33] leading-relaxed">
+                            자른 단면이 위를 향하도록 빈 접시에 두어, 실내 공기 중의 산소와 자유롭게 만나도록 했습니다.
+                        </p>
+                    </div>
+
+                    <div class="bg-white border border-borderLine rounded-lg p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold px-2.5 py-0.5 bg-waterTint border border-[#C7DCE2] rounded text-forest">RIGHT PLATE · 물속 잠금</span>
+                        </div>
+                        <h4 class="font-bold text-base mb-1.5">단면을 뒤집어 물에 담근 사과</h4>
+                        <p class="text-sm text-[#2C3A33] leading-relaxed">
+                            사과가 물에 뜨더라도 잘린 면이 공기에 닿지 않도록 <strong>단면을 아래로 뒤집어 물속에 완전히 잠기게</strong> 배치했습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section id="mechanism-section" class="py-12 border-b border-borderLine">
+            <div class="eyebrow mb-2">PAGE 03 / HOW IT WORKS</div>
+            <h2 class="editorial-title text-3xl sm:text-4xl font-bold mb-3">WHY WATER STOPS BROWNING</h2>
+            <p class="text-sm sm:text-base text-[#2C3A33] mb-6 leading-relaxed">
+                사과가 갈색으로 변하는 이유는 사과 속 성분과 공기 중 산소가 만나 변하기 때문입니다. 물이 어떻게 이 과정을 막아주는지 누구나 이해하기 쉽게 3단계로 정리했습니다.
+            </p>
+
+            <div class="bg-[#ECEEE6] border border-borderLine rounded-xl p-5 sm:p-6">
+                <div class="text-sm font-bold text-forest mb-4">갈변 억제 흐름 · 핵심 원리 3단계</div>
+
+                <div class="space-y-3">
+                    <div class="bg-white border border-borderLine rounded-lg p-4 shadow-sm">
+                        <div class="text-xs font-bold text-accentBrown mb-1">01 · 갈변을 일으키는 성분과 산소의 만남</div>
+                        <p class="text-sm text-[#2C3A33] leading-relaxed">
+                            사과를 칼로 자르면 사과 속 <strong>갈변을 일으키는 성분</strong>이 바깥으로 드러납니다. 이 성분이 공기 중의 <strong>산소</strong>와 부딪히면 색이 변하면서 사과 표면이 갈색으로 바뀝니다.
+                        </p>
+                    </div>
+
+                    <div class="text-center text-accentBrown text-sm font-bold">↓</div>
+
+                    <div class="bg-white border border-borderLine rounded-lg p-4 shadow-sm">
+                        <div class="text-xs font-bold text-forest mb-1">02 · 물이 만들어 주는 투명한 방패막</div>
+                        <p class="text-sm text-[#2C3A33] leading-relaxed">
+                            사과 단면을 아래로 뒤집어 물에 담그면, <strong>물이 사과 표면을 빈틈없이 감싸는 보호막</strong> 역할을 합니다. 공기 중의 산소가 사과 속살에 직접 닿는 길이 차단됩니다.
+                        </p>
+                    </div>
+
+                    <div class="text-center text-accentBrown text-sm font-bold">↓</div>
+
+                    <div class="bg-white border border-borderLine rounded-lg p-4 shadow-sm">
+                        <div class="text-xs font-bold text-forest mb-1">03 · 갈변 억제 및 처음 색상 유지</div>
+                        <p class="text-sm text-[#2C3A33] leading-relaxed">
+                            공기 중 산소와 만나지 못하니 갈변이 거의 일어나지 않습니다. 그 결과 시간이 지나도 색이 어두워지지 않고, 수분까지 지켜져 처음 자른 색을 그대로 유지할 수 있습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLOR PICKER DATA -->
+        <section id="color-picker-section" class="py-12 border-b border-borderLine">
+            <div class="eyebrow mb-2">PAGE 04 / OBJECTIVE MEASUREMENT</div>
+            <h2 class="editorial-title text-3xl sm:text-4xl font-bold mb-3">COLOR PICKER DATA</h2>
+            <p class="text-sm sm:text-base text-[#2C3A33] mb-6 leading-relaxed">
+                눈으로만 보는 것보다 더 정확하게 색 변화를 기록하기 위해 <strong>'Color Picker' 앱</strong>으로 사과 단면의 색상 이름을 측정했습니다. 
+                자른 직후와 1시간 경과 후의 색상 차이는 물의 산소 차단 효과를 명확히 보여줍니다.
+            </p>
+
+            <div class="bg-white border border-borderLine rounded-xl p-5 sm:p-6 shadow-sm">
+                <div class="text-xs font-bold tracking-wider uppercase text-muted mb-4">
+                    APP MEASUREMENT · 자른 직후 vs 1시간 경과 색상 비교
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="border border-[#C7DCE2] bg-waterTint/30 rounded-lg p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-forest bg-white px-2.5 py-1 rounded border border-[#C7DCE2]">물에 담근 사과</span>
+                                <span class="text-xs font-semibold text-forest">색 변화 없음</span>
+                            </div>
+                            <div class="flex items-center gap-3 my-3">
+                                <div class="w-14 h-14 rounded-lg border border-black/10 shadow-inner shrink-0" style="background-color: #C6CEB8;"></div>
+                                <div>
+                                    <div class="text-xs text-muted">자른 직후 → 1시간 후</div>
+                                    <div class="text-lg font-bold text-forest">세이지 (Sage) 유지</div>
+                                    <div class="text-xs text-[#2C3A33] mt-0.5">처음 측정된 맑은 세이지 색 그대로</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-[#2C3A33] bg-white/80 p-3 rounded border border-borderLine/60 leading-relaxed">
+                            물이 공기 중 산소를 차단해 갈변이 거의 일어나지 않았기 때문에, 1시간이 지나도 초기 색상인 <strong>세이지(Sage)</strong>를 그대로 유지했습니다.
+                        </p>
+                    </div>
+
+                    <div class="border border-borderLine bg-paper/60 rounded-lg p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-accentBrown bg-white px-2.5 py-1 rounded border border-borderLine">공기 노출 사과</span>
+                                <span class="text-xs font-semibold text-accentBrown">갈변 진행됨</span>
+                            </div>
+                            <div class="flex items-center gap-3 my-3">
+                                <div class="w-14 h-14 rounded-lg border border-black/10 shadow-inner shrink-0" style="background-color: #A7AC8E;"></div>
+                                <div>
+                                    <div class="text-xs text-muted">세이지(Sage)에서 변화</div>
+                                    <div class="text-lg font-bold text-accentBrown">미스티 모스 (Misty Moss)</div>
+                                    <div class="text-xs text-[#2C3A33] mt-0.5">1시간 경과 후 어둡고 탁해진 색</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-[#2C3A33] bg-white/80 p-3 rounded border border-borderLine/60 leading-relaxed">
+                            공기 중 산소와 직접 만나면서, 원래의 세이지 색에서 한층 짙고 탁해진 <strong>미스티 모스(Misty Moss)</strong> 색으로 변했습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE SECTION -->
+        <section id="timeline-section" class="py-12 border-b border-borderLine">
+            <div class="eyebrow mb-2">PAGE 05 / OBSERVATION LOG</div>
+            <h2 class="editorial-title text-3xl sm:text-4xl font-bold mb-3">3-HOUR TIMELINE</h2>
+            <p class="text-sm sm:text-base text-[#2C3A33] mb-6 leading-relaxed">
+                자른 직후부터 3시간이 지날 때까지 총 9번에 걸쳐 촬영한 관찰 기록입니다. 아래 시간 버튼을 눌러 각 시점의 상태를 비교해 보세요.
+            </p>
+
+            <div id="timeline-buttons" class="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-6"></div>
+
+            <div id="timeline-viewer" class="bg-white border border-borderLine rounded-xl p-5 sm:p-6 shadow-sm transition-all">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-borderLine">
+                    <div>
+                        <span id="stage-badge" class="text-xs font-bold tracking-wider uppercase text-accentBrown">STAGE 01 / 09</span>
+                        <h3 id="stage-title" class="text-xl sm:text-2xl font-bold text-forest mt-0.5">자른 직후 (0분)</h3>
+                    </div>
+                    <div id="stage-clock" class="text-xs font-semibold px-3 py-1.5 bg-paper border border-borderLine rounded-full text-forest">
+                        촬영 시각 19:14
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-5">
+                    <div class="bg-paper/70 border border-borderLine rounded-lg p-4 flex flex-col items-center text-center">
+                        <span class="text-[11px] font-bold tracking-wider uppercase text-muted mb-2">LEFT · 공기 노출</span>
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center my-1">
+                            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                                <rect x="10" y="10" width="100" height="100" rx="18" fill="#FFFFFF" stroke="#DCD8CC" stroke-width="2"/>
+                                <rect x="18" y="18" width="84" height="84" rx="12" fill="none" stroke="#EAE7DD" stroke-width="1"/>
+                                <path id="left-apple-shape" d="M38,42 L72,32 C85,45 88,68 76,82 C62,92 42,88 34,74 C28,62 31,48 38,42 Z" fill="#DCE2C8" stroke="#9EA689" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <p id="left-status-short" class="text-xs font-bold text-forest mt-1">세이지(Sage) · 수분 촉촉</p>
+                    </div>
+
+                    <div class="bg-waterTint/40 border border-[#C7DCE2] rounded-lg p-4 flex flex-col items-center text-center">
+                        <span class="text-[11px] font-bold tracking-wider uppercase text-forest mb-2">RIGHT · 물에 담금</span>
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center my-1">
+                            <svg id="right-apple-svg" viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                                <rect x="10" y="10" width="100" height="100" rx="18" fill="#FFFFFF" stroke="#C7DCE2" stroke-width="2"/>
+                                <circle cx="60" cy="60" r="38" fill="#E3F1F5" opacity="0.75"/>
+                                <g id="right-apple-cut">
+                                    <ellipse cx="60" cy="60" rx="25" ry="28" fill="#DCE2C8" stroke="#9EA689" stroke-width="2"/>
+                                    <path d="M46,43 Q54,37 64,39" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                                </g>
+                                <g id="right-apple-flipped" style="display: none;">
+                                    <ellipse cx="60" cy="60" rx="26" ry="29" fill="#B85D65" stroke="#8E3F46" stroke-width="2"/>
+                                    <ellipse cx="60" cy="58" rx="18" ry="21" fill="#C97279" opacity="0.6"/>
+                                    <path d="M46,45 Q55,39 65,42" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <p id="right-status-short" class="text-xs font-bold text-forest mt-1">세이지(Sage) · 준비 상태</p>
+                    </div>
+                </div>
+
+                <div class="bg-paper border border-borderLine rounded-lg p-4 space-y-2.5 text-sm">
+                    <div class="flex gap-2">
+                        <span class="font-bold text-accentBrown shrink-0">[왼쪽 공기 노출]</span>
+                        <span id="left-detail" class="text-[#2C3A33]">막 자른 직후로 과즙이 촉촉하고 밝은 연노란빛을 띱니다.</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="font-bold text-forest shrink-0">[오른쪽 물 실험]</span>
+                        <span id="right-detail" class="text-[#2C3A33]">동일한 사과의 반대쪽 조각으로, 물에 넣기 직전의 신선한 상태입니다.</span>
+                    </div>
+                    <div class="pt-2 border-t border-borderLine/70 text-xs text-muted">
+                        <strong>핵심 포인트:</strong> <span id="stage-takeaway">두 사과 모두 동일한 초기 색상을 가진 상태에서 실험을 시작했습니다.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 text-right">
+                <button id="toggle-all-btn" type="button" class="text-xs font-semibold underline underline-offset-4 text-forest hover:text-accentBrown transition-colors">
+                    전체 9단계 기록 한눈에 펼치기 ↓
+                </button>
+            </div>
+
+            <div id="all-stages-list" class="hidden mt-4 bg-white border border-borderLine rounded-xl divide-y divide-borderLine overflow-hidden text-xs sm:text-sm"></div>
+        </section>
+
+        <!-- LIMITATIONS & DISCUSSION -->
+        <section class="py-12 border-b border-borderLine">
+            <div class="eyebrow mb-2">PAGE 04 / CRITICAL READING</div>
+            <h2 class="editorial-title text-3xl sm:text-4xl font-bold mb-6">LIMITATIONS & DISCUSSION</h2>
+
+            <div class="space-y-3">
+                <div class="bg-white border border-borderLine rounded-lg p-4 sm:p-5">
+                    <div class="text-sm font-bold text-forest mb-1">01 · 정밀 색도 측정의 한계</div>
+                    <p class="text-sm text-[#2C3A33] leading-relaxed">
+                        시간 경과에 따른 색 변화는 육안 관찰과 동일 위치 사진 촬영으로 비교했습니다. 미세한 밝기나 선명도 차이를 숫자로 보여주는 전문 측정 기기는 사용하지 못했습니다.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-borderLine rounded-lg p-4 sm:p-5">
+                    <div class="text-sm font-bold text-forest mb-1">02 · 물에 남아 있는 산소의 영향</div>
+                    <p class="text-sm text-[#2C3A33] leading-relaxed">
+                        물이 공기 중 산소를 효과적으로 막아주지만, 물 자체에도 아주 적은 양의 <strong>물에 남아 있는 산소</strong>가 녹아 있습니다. 3시간 동안은 갈변이 거의 없었으나, 하루 이상 훨씬 더 오래 두면 미세한 변화가 나타날 수 있습니다.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-borderLine rounded-lg p-4 sm:p-5">
+                    <div class="text-sm font-bold text-forest mb-1">03 · 실내 조명 및 반사광 변수</div>
+                    <p class="text-sm text-[#2C3A33] leading-relaxed">
+                        19:14부터 22:14까지 3시간 동안 실내 조명을 유지하며 촬영했으나, 오른쪽 접시의 경우 물 표면의 빛 반사 때문에 실제 색보다 조금 더 밝고 윤기 있게 보일 수 있는 점을 감안해 관찰했습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION -->
+        <section class="pt-12 pb-6">
+            <div class="eyebrow mb-2">PAGE 06 / FINAL NOTES</div>
+            <h2 class="editorial-title text-3xl sm:text-4xl font-bold mb-6">CONCLUSION</h2>
+
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold mb-2">탐구 결론</h3>
+                    <p class="text-sm sm:text-base leading-relaxed text-[#2C3A33]">
+                        사과 단면을 아래로 뒤집어 물에 잠기게 하면 <strong>물이 공기 중 산소와의 접촉을 막아주는 보호막 역할</strong>을 하여 갈변이 거의 일어나지 않습니다. 
+                        Color Picker 앱 측정에서도 1시간 뒤 물에 담근 사과는 처음의 <strong>세이지(Sage)</strong> 색을 그대로 지킨 반면, 공기 중 사과는 산소와 부딪혀 <strong>미스티 모스(Misty Moss)</strong> 색으로 변했습니다. 
+                        3시간까지 이어진 관찰에서도 물속 사과는 갈변 없이 신선함을 유지하며 이전 실험의 결론을 확실하게 재검증했습니다.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-2">실생활에서의 활용 의미</h3>
+                    <p class="text-sm sm:text-base leading-relaxed text-[#2C3A33]">
+                        깎아 둔 사과를 보관할 때 복잡한 재료 없이 <strong>깨끗한 물에 잘린 면이 잠기도록 뒤집어 두는 것만으로도</strong> 산소를 차단해 사과가 갈색으로 변하고 마르는 것을 누구나 쉽게 막을 수 있습니다.
+                    </p>
+                </div>
+            </div>
+
+            <footer class="mt-14 pt-6 border-t border-borderLine flex flex-col sm:flex-row items-center justify-between text-xs text-muted gap-2">
+                <span>SCIENCE EDITORIAL WEBZINE · APPLE BROWNING FOLLOW-UP</span>
+                <span>TEMP 24.2°C · HUMIDITY 53%</span>
+            </footer>
+        </section>
+
+    </main>
+
+    <script>
+        const stagesData = [
+            {
+                step: "00",
+                btnLabel: "자른 직후",
+                title: "자른 직후 (0분)",
+                clock: "19:14 (시작)",
+                leftColor: "#DCE2C8",
+                leftShort: "세이지(Sage) · 수분 가득",
+                leftDetail: "막 자른 직후로 과즙이 표면에 촉촉하게 맺혀 있으며, Color Picker 측정 기준 밝은 세이지(Sage) 색을 띱니다.",
+                rightMode: "cut",
+                rightColor: "#DCE2C8",
+                rightShort: "세이지(Sage) · 입수 직전",
+                rightDetail: "동일한 사과의 반대편 조각으로, 물에 넣기 직전의 신선한 세이지(Sage) 색상 상태입니다.",
+                takeaway: "두 사과 조각 모두 갈변이 시작되지 않은 동일한 세이지(Sage) 색상에서 실험을 시작했습니다."
+            },
+            {
+                step: "01",
+                btnLabel: "뒤집어 입수",
+                title: "단면 뒤집어 물에 담그기",
+                clock: "19:15 (세팅)",
+                leftColor: "#DCE2C8",
+                leftShort: "공기 노출 시작",
+                leftDetail: "빈 접시 위에서 단면이 위를 향한 채 실내 공기(산소)와 직접 맞닿아 있습니다.",
+                rightMode: "flipped",
+                rightColor: "#B85D65",
+                rightShort: "단면 아래로 · 물속 잠금",
+                rightDetail: "사과가 물에 뜨더라도 잘린 속살이 공기와 닿지 않도록 붉은 껍질이 위로 오게 뒤집어 물속에 완전히 잠기게 했습니다.",
+                takeaway: "단면을 아래로 향하게 뒤집어야 물이 산소를 빈틈없이 막아주는 보호막이 됩니다."
+            },
+            {
+                step: "02",
+                btnLabel: "10분 경과",
+                title: "10분 경과 관찰",
+                clock: "19:24 (+10분)",
+                leftColor: "#D6DCB9",
+                leftShort: "겉면 수분 감소 시작",
+                leftDetail: "눈에 띄는 갈변은 아직 없으나, 공기 중에 노출된 단면 표면의 물기가 서서히 마르기 시작합니다.",
+                rightMode: "cut",
+                rightColor: "#DCE2C8",
+                rightShort: "세이지 색 유지 · 촉촉함",
+                rightDetail: "잠시 확인한 단면이 물기를 머금어 자른 직후와 똑같은 세이지 색을 유지합니다.",
+                takeaway: "10분 시점에서는 표면의 수분이 날아가는 정도에서 미세한 차이가 나타납니다."
+            },
+            {
+                step: "03",
+                btnLabel: "20분 경과",
+                title: "20분 경과 관찰",
+                clock: "19:34 (+20분)",
+                leftColor: "#CFD5AC",
+                leftShort: "표면 건조 · 갈변 시작",
+                leftDetail: "단면의 윤기가 줄어들며 공기와 닿은 사과 속 성분이 산소와 부딪혀 서서히 색이 변하기 시작합니다.",
+                rightMode: "cut",
+                rightColor: "#DCE2C8",
+                rightShort: "갈변 없음 · 세이지 색",
+                rightDetail: "산소 접촉이 차단되어 갈변이 일어나지 않고 처음 색을 그대로 지킵니다.",
+                takeaway: "공기 노출 사과는 표면이 푸석해지는 반면, 물속 사과는 처음 윤기를 유지합니다."
+            },
+            {
+                step: "04",
+                btnLabel: "30분 경과",
+                title: "30분 경과 관찰",
+                clock: "19:44 (+30분)",
+                leftColor: "#C5CC9E",
+                leftShort: "탁해진 갈변 빛깔",
+                leftDetail: "자른 직후의 밝은 세이지 톤에서 점차 탁하고 어두운 빛깔로 넘어가고 있습니다.",
+                rightMode: "cut",
+                rightColor: "#DCE2C8",
+                rightShort: "갈변 억제 · 신선함 유지",
+                rightDetail: "여전히 갈변이 억제되어 깨끗한 세이지 빛깔과 탱탱한 과육 상태를 보여줍니다.",
+                takeaway: "30분이 지나면서 두 접시 간의 표면 윤기와 색감 차이가 분명해집니다."
+            },
+            {
+                step: "05",
+                btnLabel: "1시간 (색 측정)",
+                title: "1시간 경과 — Color Picker 측정",
+                clock: "20:14 (+1시간)",
+                leftColor: "#B7BE91",
+                leftShort: "미스티 모스 (Misty Moss)",
+                leftDetail: "갈변이 진행되면서 Color Picker 앱 측정 결과, 처음 세이지 색에서 한층 어두워진 '미스티 모스(Misty Moss)' 색으로 변했습니다.",
+                rightMode: "cut",
+                rightColor: "#DCE2C8",
+                rightShort: "세이지 (Sage) 그대로 유지",
+                rightDetail: "1시간이 지났음에도 갈변이 거의 이루어지지 않아 Color Picker 측정에서 처음과 동일한 '세이지(Sage)' 색을 유지했습니다.",
+                takeaway: "Color Picker 측정 비교: 공기 중 사과는 미스티 모스로 변했고, 물속 사과는 세이지 색을 지켰습니다."
+            },
+            {
+                step: "06",
+                btnLabel: "1시간 30분",
+                title: "1시간 30분 경과 관찰",
+                clock: "20:44 (+1시간 30분)",
+                leftColor: "#B2B88B",
+                leftShort: "건조 진행 · 짙어진 갈변 색",
+                leftDetail: "시간이 누적되면서 수분 증발과 갈변이 함께 진행되어 자른 직후보다 색이 확연히 탁해졌습니다.",
+                rightMode: "cut",
+                rightColor: "#DBE1C6",
+                rightShort: "세이지 색 그대로 유지",
+                rightDetail: "물속에 잠겨 있던 단면은 1시간 30분 동안 산소와 만나지 못해 초기 세이지 색상을 지켰습니다.",
+                takeaway: "장시간이 지날수록 공기 노출 대조군과의 시각적 대비가 더욱 선명해집니다."
+            },
+            {
+                step: "07",
+                btnLabel: "2시간 30분",
+                title: "2시간 30분 경과 관찰",
+                clock: "21:44 (+2시간 30분)",
+                leftColor: "#ACB284",
+                leftShort: "뚜렷한 갈변 · 표면 마름",
+                leftDetail: "단면 전체가 건조해지고 가장자리와 중심부 모두 갈변이 진행된 차분한 미스티 모스 계열의 색을 띱니다.",
+                rightMode: "cut",
+                rightColor: "#DBE1C6",
+                rightShort: "신선한 세이지 색 지속",
+                rightDetail: "2시간 30분이라는 긴 시간 동안에도 갈변 현상이 거의 관찰되지 않았습니다.",
+                takeaway: "단순한 일시적 지연이 아니라 지속적인 산소 차단 및 갈변 억제 효과가 확인됩니다."
+            },
+            {
+                step: "08",
+                btnLabel: "3시간 (최종)",
+                title: "3시간 경과 최종 관찰",
+                clock: "22:14 (+3시간)",
+                leftColor: "#A7AC7E",
+                leftShort: "갈변 진행 · 수분 손실 큼",
+                leftDetail: "3시간 동안 공기에 노출된 결과, 수분이 마르고 갈변이 누적되어 색이 어둡게 변했습니다.",
+                rightMode: "cut",
+                rightColor: "#DAE0C5",
+                rightShort: "갈변 거의 없음 · 재검증 완료",
+                rightDetail: "3시간 후 최종 비교에서도 물에 담근 사과는 갈변이 거의 이루어지지 않아 처음의 세이지 색과 비슷한 밝은 상태를 유지했습니다.",
+                takeaway: "최종 결론: 사과 단면을 물에 잠기게 하면 산소가 차단되어 3시간 동안 갈변이 억제됩니다."
+            }
+        ];
+
+        const buttonsContainer = document.getElementById('timeline-buttons');
+        const allStagesList = document.getElementById('all-stages-list');
+        let activeIndex = 0;
+
+        function initTimeline() {
+            stagesData.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `stage-btn px-2.5 py-2.5 rounded-lg border text-xs font-semibold transition-all text-center ${
+                    index === 0
+                        ? 'bg-forest text-paper border-forest shadow-sm'
+                        : 'bg-white text-forest border-borderLine hover:border-forest'
+                }`;
+                btn.innerHTML = `<div class="text-[10px] opacity-75 mb-0.5">${item.step}</div><div>${item.btnLabel}</div>`;
+                btn.addEventListener('click', () => selectStage(index));
+                buttonsContainer.appendChild(btn);
+
+                const row = document.createElement('div');
+                row.className = 'p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-paper/50';
+                row.innerHTML = `
+                    <div class="font-bold text-forest shrink-0 w-32">${item.step} · ${item.btnLabel} <span class="text-[11px] font-normal text-muted block">${item.clock}</span></div>
+                    <div class="flex-1 text-[#2C3A33]"><span class="text-accentBrown font-semibold">공기:</span> ${item.leftShort} / <span class="text-forest font-semibold">물속:</span> ${item.rightShort}</div>
+                `;
+                allStagesList.appendChild(row);
+            });
+
+            updateViewer(0);
+        }
+
+        function selectStage(index) {
+            activeIndex = index;
+            const buttons = document.querySelectorAll('.stage-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = 'stage-btn px-2.5 py-2.5 rounded-lg border text-xs font-semibold transition-all text-center bg-forest text-paper border-forest shadow-sm';
+                } else {
+                    btn.className = 'stage-btn px-2.5 py-2.5 rounded-lg border text-xs font-semibold transition-all text-center bg-white text-forest border-borderLine hover:border-forest';
+                }
+            });
+            updateViewer(index);
+        }
+
+        function updateViewer(index) {
+            const data = stagesData[index];
+            document.getElementById('stage-badge').textContent = `STAGE 0${index + 1} / 09`;
+            document.getElementById('stage-title').textContent = data.title;
+            document.getElementById('stage-clock').textContent = `촬영 시각 ${data.clock}`;
+
+            document.getElementById('left-apple-shape').setAttribute('fill', data.leftColor);
+            document.getElementById('left-status-short').textContent = data.leftShort;
+            document.getElementById('left-detail').textContent = data.leftDetail;
+
+            const cutGroup = document.getElementById('right-apple-cut');
+            const flippedGroup = document.getElementById('right-apple-flipped');
+            if (data.rightMode === 'flipped') {
+                cutGroup.style.display = 'none';
+                flippedGroup.style.display = 'block';
+            } else {
+                cutGroup.style.display = 'block';
+                flippedGroup.style.display = 'none';
+                cutGroup.querySelector('ellipse').setAttribute('fill', data.rightColor);
+            }
+
+            document.getElementById('right-status-short').textContent = data.rightShort;
+            document.getElementById('right-detail').textContent = data.rightDetail;
+            document.getElementById('stage-takeaway').textContent = data.takeaway;
+        }
+
+        const toggleAllBtn = document.getElementById('toggle-all-btn');
+        toggleAllBtn.addEventListener('click', () => {
+            const isHidden = allStagesList.classList.contains('hidden');
+            if (isHidden) {
+                allStagesList.classList.remove('hidden');
+                toggleAllBtn.textContent = '전체 9단계 기록 접기 ↑';
+            } else {
+                allStagesList.classList.add('hidden');
+                toggleAllBtn.textContent = '전체 9단계 기록 한눈에 펼치기 ↓';
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', initTimeline);
+    </script>
+</body>
+</html>

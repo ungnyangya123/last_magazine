@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#101b3a" />
+<title>로켓의 단수가 많을수록 더 빨라질까? | 참여형 과학 잡지</title>
+<style>
+:root{--navy:#101b3a;--navy2:#1a2b55;--blue:#3478f6;--cyan:#61d4f2;--ink:#1e2940;--muted:#65718a;--paper:#f6f8fc;--line:#e3e9f2;--yellow:#ffd166;--coral:#ff806b;--green:#209879;--white:#fff;--shadow:0 16px 44px rgba(20,38,76,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.72}a{color:inherit}button,input{font:inherit}.wrap{max-width:1100px;margin:auto;padding:0 22px}.topbar{position:sticky;top:0;z-index:20;background:rgba(16,27,58,.94);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}.nav{height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:13px;font-weight:900;letter-spacing:.12em}.navlinks{display:flex;gap:18px;overflow:auto;white-space:nowrap;font-size:12px;color:#d5def3}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--yellow)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 20%,#314c89 0,#1b2e5d 32%,#101b3a 72%);color:#fff;padding:70px 0 64px}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:120px 54px 0 -1px rgba(255,255,255,.55),260px -15px 0 -2px rgba(255,255,255,.6),440px 78px 0 -1px rgba(255,255,255,.55),620px -20px 0 -2px rgba(255,255,255,.5),810px 62px 0 -1px rgba(255,255,255,.55);width:3px;height:3px;top:42px;left:8%}.hero:after{top:170px;left:35%;opacity:.55;transform:scale(.8)}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.18em;color:#9fdff4}.hero h1{font-size:clamp(36px,6vw,66px);line-height:1.12;letter-spacing:-.055em;margin:14px 0 16px}.hero p{font-size:17px;color:#d9e4ff;max-width:580px;margin:0}.hero-tag{display:inline-flex;border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;color:#d9e4ff;font-size:12px;margin-top:22px}.hero-art{width:100%;max-width:390px;justify-self:center;filter:drop-shadow(0 18px 24px rgba(0,0,0,.24))}.hero-art svg{width:100%;height:auto}.scrollhint{margin-top:26px;font-size:12px;color:#aab8d9}
+main{padding:36px 0 80px}.section{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,42px);margin:0 0 24px;box-shadow:0 5px 18px rgba(20,38,76,.035)}.section-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}.num{flex:0 0 42px;height:42px;display:grid;place-items:center;background:#eaf1ff;color:#245bc1;border-radius:14px;font-size:14px;font-weight:950}.section h2{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:-.04em}.lead{font-size:18px;color:#36435b;font-weight:650}.section p{margin:12px 0}.artbox{background:linear-gradient(145deg,#edf4ff,#f5fbff);border-radius:18px;padding:14px;margin:20px 0;overflow:hidden}.artbox svg{display:block;width:100%;height:auto;max-height:270px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.tip{border-left:4px solid var(--yellow);background:#fff8e6;border-radius:0 14px 14px 0;padding:14px 17px;margin:20px 0}.tip strong{display:block;margin-bottom:4px}.callout{background:#edf4ff;border:1px solid #dce8ff;border-radius:17px;padding:17px 19px;margin:20px 0}.callout strong{color:#245bc1}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.step{background:#f5f7fb;border:1px solid var(--line);border-radius:15px;padding:15px}.step b{display:block;color:#245bc1;font-size:12px;letter-spacing:.08em;margin-bottom:5px}.step span{font-size:14px;font-weight:700}.small{font-size:12px;color:var(--muted)}
+.sim-card{margin:22px 0 6px;border-radius:22px;overflow:hidden;border:1px solid #263d73;box-shadow:var(--shadow);background:#fff}.sim-top{background:linear-gradient(120deg,#15254b,#203e78);color:white;padding:22px 24px}.sim-top h3{margin:0;font-size:24px;letter-spacing:-.03em}.sim-top p{color:#d4e1ff;margin:5px 0 0;font-size:14px}.sim-body{padding:22px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px}.control{background:#f6f8fc;border:1px solid var(--line);padding:16px;border-radius:16px}.control label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:14px}.control output{font-size:22px;color:#245bc1;font-weight:950;font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;accent-color:var(--blue);margin:16px 0 4px}.range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.condition-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}.condition{border-radius:12px;background:#eef3fb;padding:10px 12px}.condition b{display:block;font-size:17px;color:#233c70}.condition span{font-size:11px;color:var(--muted)}.sim-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:850;cursor:pointer;transition:transform .15s,opacity .15s}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.btn-primary{background:var(--blue);color:white;box-shadow:0 7px 16px rgba(52,120,246,.2)}.btn-secondary{background:#edf2fb;color:#27416e}.btn-dark{background:#1c2c51;color:white}.progress-area{display:none;margin-top:17px;background:#f0f4fb;padding:14px;border-radius:14px}.progress-area.show{display:block}.progress-label{display:flex;justify-content:space-between;font-weight:800;font-size:13px}.track{height:9px;border-radius:99px;background:#dce5f2;overflow:hidden;margin-top:9px}.track>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .12s}.rocket-stage{height:96px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#101d3c,#1c376a);border-radius:16px;margin-top:16px;position:relative}.rocket-stage:before{content:"✦   ·      ✧        ·       ✦      ·     ✧";position:absolute;top:10px;left:10%;color:#d8e8ff;letter-spacing:16px;font-size:12px;opacity:.8}.mini-rocket{font-size:34px;filter:drop-shadow(0 0 10px rgba(255,209,102,.45));transform:translateY(0)}.rocket-stage.launch .mini-rocket{animation:launch .95s ease-in forwards}@keyframes launch{to{transform:translate(115px,-125px) rotate(22deg);opacity:.1}}
+.results{display:none;margin-top:24px}.results.show{display:block}.result-banner{background:linear-gradient(120deg,#eaf2ff,#e9faff);border:1px solid #d7e8ff;border-radius:18px;padding:19px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}.result-banner .label{font-size:12px;font-weight:900;color:#45608d;letter-spacing:.08em}.result-banner h4{font-size:25px;margin:4px 0 0;letter-spacing:-.03em}.big-speed{font-size:34px;font-weight:950;color:#225fc7;white-space:nowrap;font-variant-numeric:tabular-nums}.result-note{font-size:13px;color:#52627e;margin-top:8px}.chart-wrap{border:1px solid var(--line);border-radius:16px;padding:15px;margin:18px 0;background:#fff}.chart-title{font-size:14px;font-weight:900;margin:0 0 8px}.chart{width:100%;height:auto;display:block}.chart text{font-family:inherit;fill:#74809a;font-size:10px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:14px}table{border-collapse:collapse;width:100%;min-width:650px;font-size:13px}th,td{padding:11px 13px;text-align:right;border-bottom:1px solid #edf0f6;font-variant-numeric:tabular-nums}th{background:#f3f6fb;color:#52617b;font-size:11px}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}tr.best td{background:#f0f7ff;font-weight:900;color:#1e58b2}.compare{margin-top:21px;border-top:1px dashed #d8dfeb;padding-top:18px}.compare h4{margin:0 0 6px}.compare-empty{font-size:13px;color:var(--muted);background:#f7f8fb;border-radius:12px;padding:13px}.badge{display:inline-flex;background:#e9f5ff;color:#245bb9;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;margin-left:6px}.quiz{border:1px solid #f0dfaa;background:#fff9e9;border-radius:18px;padding:18px;margin:20px 0}.quiz h3{margin:0 0 8px;font-size:17px}.quiz label{display:block;margin:8px 0;font-size:14px}.quiz input{accent-color:var(--blue);margin-right:7px}.answer{display:none;margin-top:12px;color:#735516;font-size:13px;font-weight:700}.answer.show{display:block}.footer{background:#101b3a;color:#d9e4ff;padding:34px 0}.footer h2{margin:0 0 8px;font-size:20px}.footer p{color:#aab8d9;font-size:12px;margin:5px 0}.footline{height:1px;background:rgba(255,255,255,.14);margin:18px 0}.note{font-size:12px;color:var(--muted)}.source-note{background:#f4f6fa;border-radius:14px;padding:13px 15px;font-size:12px;color:#5c6880}.model-details{margin-top:15px;border:1px solid #dce4f0;border-radius:14px;background:#f7f9fc;overflow:hidden}.model-details summary{cursor:pointer;padding:15px 17px;font-weight:850;color:#284b7f;list-style:none}.model-details summary::-webkit-details-marker{display:none}.model-details summary:after{content:'＋';float:right;font-weight:900}.model-details[open] summary:after{content:'−'}.model-details .model-formula{padding:0 17px 15px;margin:0;color:#53617a;font-size:13px}.model-details .model-formula p{margin:9px 0;line-height:1.75}
+.model-formula{margin-top:15px;line-height:1.7}.model-formula p{margin:7px 0}.chart-caption{font-size:11px;color:#65718a;margin:8px 0 0}.references{padding-left:21px}.references li{padding:8px 0}.references a{color:#245bc1;font-weight:750;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){.hero{padding:48px 0 42px}.hero-grid{grid-template-columns:1fr}.hero-art{max-width:250px;grid-row:1}.hero p{font-size:15px}.navlinks{gap:12px}.wrap{padding:0 14px}.section{border-radius:18px;padding:22px 18px}.twocol{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr}.condition-grid{grid-template-columns:1fr 1fr}.result-banner{grid-template-columns:1fr}.big-speed{font-size:29px}.sim-body{padding:16px}.sim-top{padding:18px}.nav{height:52px}.brand{font-size:11px}.navlinks{font-size:11px}}
+@media print{.topbar,.sim-actions,.progress-area,.quiz button{display:none!important}body{background:white}.section{box-shadow:none;break-inside:avoid;margin-bottom:12px}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sim-card{break-inside:avoid}.results{display:block!important}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap nav"><div class="brand">SPACE LAB · 과학 잡지</div><nav class="navlinks"><a href="#why">단 분리</a><a href="#how">비행 원리</a><a href="#lab">직접 실험</a><a href="#meaning">생각해 보기</a><a href="#sources">참고 자료</a></nav></div></div>
+<header class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">SPECIAL ISSUE · MULTISTAGE ROCKET</div><h1>로켓의 단수가<br>많을수록 더 빨라질까?</h1><p>로켓이 여러 부분으로 나뉘는 이유부터 직접 발사해 보는 가상 실험까지! 독자가 직접 조건을 설정하여 가장 빠른 로켓을 탐구합니다.</p><div class="hero-tag">읽고 · 예상하고 · 직접 실험하는 참여형 과학 잡지</div><div class="scrollhint">↓ 아래로 이동하여 로켓의 원리를 확인해 보십시오</div></div>
+<div class="hero-art"><svg viewBox="0 0 420 430" role="img" aria-label="우주로 날아가는 다단 로켓 그림"><defs><linearGradient id="body" x1="0" x2="1"><stop stop-color="#f8fbff"/><stop offset=".55" stop-color="#b8d0f3"/><stop offset="1" stop-color="#7596cb"/></linearGradient><linearGradient id="fire" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff1a8"/><stop offset=".45" stop-color="#ffb64a"/><stop offset="1" stop-color="#ff6b59"/></linearGradient></defs><circle cx="330" cy="95" r="44" fill="#f6d58b" opacity=".95"/><circle cx="315" cy="83" r="9" fill="#e7bd6d"/><circle cx="348" cy="110" r="7" fill="#e7bd6d"/><path d="M0 365 Q110 310 210 355 T420 340 V430 H0Z" fill="#263d73"/><path d="M0 390 Q110 350 210 385 T420 370" stroke="#5473ad" stroke-width="5" fill="none"/><g transform="translate(100 38) rotate(13 110 170)"><path d="M94 300 L126 300 L138 385 Q110 410 82 385Z" fill="url(#fire)"/><path d="M104 300 L116 300 L125 370 L95 370Z" fill="#fff4b3"/><path d="M76 155 Q110 68 144 155 L144 305 Q110 322 76 305Z" fill="url(#body)" stroke="#eff5ff" stroke-width="3"/><path d="M76 155 Q110 68 144 155Z" fill="#ff786c"/><rect x="76" y="218" width="68" height="11" rx="5" fill="#335995"/><rect x="76" y="278" width="68" height="9" rx="4" fill="#335995"/><circle cx="110" cy="185" r="15" fill="#75d5f2" stroke="#31558b" stroke-width="5"/><path d="M76 265 L48 302 L76 294Z M144 265 L172 302 L144 294Z" fill="#ff806b"/><path d="M83 305 L137 305 L130 326 L90 326Z" fill="#8fa8d0"/><path d="M95 328 L125 328 L136 348 L84 348Z" fill="#dae7fb"/><path d="M110 347 L88 405 L110 389 L132 405Z" fill="url(#fire)" opacity=".9"/></g><g fill="#fff"><circle cx="58" cy="84" r="3"/><circle cx="255" cy="35" r="2"/><circle cx="380" cy="240" r="3"/><circle cx="52" cy="260" r="2"/><circle cx="280" cy="300" r="2"/></g><path d="M68 110 l8 0 m-4 -4 l0 8 M320 190 l10 0 m-5 -5 l0 10" stroke="#9edcf0" stroke-width="2" stroke-linecap="round"/></svg></div></div></header>
+<main class="wrap">
+<section class="section" id="why"><div class="section-head"><div class="num">01</div><h2>로켓은 왜 여러 개로 나뉠까?</h2></div><p class="lead">대한민국 국민이라면 한 번쯤 들어 보거나 발사 장면을 본 적이 있는 누리호. 밤하늘을 가르며 우주로 향하는 거대한 로켓의 발사 영상을 자세히 살펴보면, 비행 도중 로켓의 일부가 분리되어 떨어져 나가는 모습을 볼 수 있습니다. 그렇다면 로켓이 고장 난 것일까요? 그렇지 않습니다. 이는 로켓이 우주로 향하기 위해 의도적으로 수행하는 중요한 과정인 <b>‘단 분리’</b>입니다.</p><div class="twocol"><div><p>단 분리는 로켓이 맡은 역할을 마친 부분을 의도적으로 분리하는 정상적인 비행 절차입니다. 로켓은 연료를 사용한 뒤에도 빈 연료통과 엔진, 연결 구조물 등을 계속 운반할 필요가 없습니다.</p><p>사용을 마친 단을 분리하면 남은 로켓은 더 이상 필요하지 않은 구조물의 무게를 덜고 비행을 이어갈 수 있습니다. 즉, 단 분리는 로켓이 우주로 나아가는 데 필요한 무게를 줄이기 위한 중요한 과정입니다.</p><p>이처럼 로켓을 여러 단으로 나누어 각 단을 순서대로 사용하고, 역할을 마친 단을 분리하도록 설계한 로켓을 <b>다단 로켓</b>이라고 합니다. 각 단을 분리하는 절차가 바로 <b>단 분리</b>입니다.</p></div><div class="artbox"><svg viewBox="0 0 520 260" role="img" aria-label="로켓의 단이 순서대로 분리되는 그림"><defs><linearGradient id="rocketBlue"><stop stop-color="#9fc4f4"/><stop offset="1" stop-color="#4771b5"/></linearGradient></defs><g transform="translate(24 28)"><g><path d="M42 50 Q72 5 102 50 L102 162 L42 162Z" fill="url(#rocketBlue)"/><path d="M42 50 Q72 5 102 50Z" fill="#ff8e73"/><path d="M42 133 L18 166 L42 158Z M102 133 L126 166 L102 158Z" fill="#ff8e73"/><rect x="42" y="105" width="60" height="8" fill="#dfeaff"/></g><path d="M145 107 H205" stroke="#91a8cc" stroke-width="3" stroke-dasharray="6 6"/><path d="M195 99 L207 107 L195 115" fill="none" stroke="#91a8cc" stroke-width="3"/><g transform="translate(220 12)"><g><path d="M40 50 Q70 5 100 50 L100 120 L40 120Z" fill="url(#rocketBlue)"/><path d="M40 50 Q70 5 100 50Z" fill="#ff8e73"/><path d="M40 93 L17 124 L40 117Z M100 93 L123 124 L100 117Z" fill="#ff8e73"/><path d="M57 122 L83 122 L94 163 L46 163Z" fill="#ffca66"/></g><g transform="translate(8 156) rotate(9 70 24)"><path d="M42 0 H98 L90 54 H50Z" fill="#9bb5db"/><path d="M42 0 L25 53 L50 45Z M98 0 L115 53 L90 45Z" fill="#ff8e73"/></g></g><text x="70" y="220" text-anchor="middle" font-size="15" fill="#425b85" font-weight="800">발사</text><text x="290" y="220" text-anchor="middle" font-size="15" fill="#425b85" font-weight="800">사용한 부분 분리</text><g transform="translate(405 60)"><path d="M25 50 Q48 10 71 50 L71 153 L25 153Z" fill="url(#rocketBlue)"/><path d="M25 50 Q48 10 71 50Z" fill="#ff8e73"/><path d="M25 128 L8 155 L25 150Z M71 128 L88 155 L71 150Z" fill="#ff8e73"/><text x="48" y="188" text-anchor="middle" font-size="14" fill="#425b85" font-weight="800">가벼워진 로켓</text></g></g></svg></div></div><div class="tip"><strong>생각해 보기</strong>이미 역할을 마친 단을 분리하지 않고 계속 운반한다면 어떤 일이 생길까요? 더 이상 추진에 기여하지 않는 구조물의 무게까지 함께 운반해야 하므로, 남은 로켓의 비행에 불리하게 작용할 수 있습니다.</div></section>
+<section class="section" id="how"><div class="section-head"><div class="num">02</div><h2>로켓은 어떻게 앞으로 나아갈까?</h2></div><div class="twocol"><div><p>로켓은 연료를 연소시켜 생성한 가스를 아래쪽으로 빠르게 방출합니다. 이때 반대 방향으로 작용하는 힘에 의해 로켓은 위쪽으로 움직입니다.</p><p>이 현상은 <b>작용·반작용 법칙</b>으로 설명할 수 있습니다. 풍선에서 공기가 한 방향으로 빠져나갈 때 풍선이 반대 방향으로 움직이는 현상과 같은 원리입니다.</p><p>다단 로켓은 첫 번째 단의 연료를 사용한 뒤 해당 단을 분리하고, 다음 단의 엔진을 작동시킵니다. 이러한 과정을 순차적으로 반복합니다.</p></div><div class="artbox"><svg viewBox="0 0 500 260" role="img" aria-label="가스가 아래로 나가고 로켓이 위로 올라가는 원리"><path d="M250 30 Q205 82 220 160 L280 160 Q295 82 250 30Z" fill="#dce8fa" stroke="#7295c9" stroke-width="3"/><path d="M220 125 L188 175 L220 165Z M280 125 L312 175 L280 165Z" fill="#ff8b75"/><circle cx="250" cy="101" r="13" fill="#75cee8" stroke="#3f74b5" stroke-width="4"/><path d="M242 164 L258 164 L276 224 L250 210 L224 224Z" fill="#ffb34e"/><path d="M250 14 V-1 M242 8 L250 0 L258 8" stroke="#2b69c9" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M250 237 V252 M242 244 L250 252 L258 244" stroke="#eb8152" stroke-width="4" fill="none" stroke-linecap="round"/><text x="278" y="22" font-size="15" font-weight="800" fill="#2b69c9">로켓이 위로!</text><text x="278" y="248" font-size="15" font-weight="800" fill="#c65c3f">가스는 아래로!</text></svg></div></div><div class="callout"><strong>핵심 정리</strong> 단수가 증가하면 사용이 끝난 부분을 분리할 기회도 많아지지만, 엔진과 연료통의 수도 증가합니다. 따라서 단수가 많을수록 항상 유리하다고 볼 수는 없습니다.</div></section>
+<section class="section" id="lab"><div class="section-head"><div class="num">03</div><h2>가상 실험으로 다단 로켓의 성능 분석하기</h2></div><p class="lead">설명을 확인한 뒤, 아래 실험실에서 직접 조건을 설정하고 실험을 진행해 보십시오.</p><p>아래 실험실에서는 1단부터 설정한 최대 단수까지 로켓을 순차적으로 시험합니다. 또한 단 분리 과정에서 발생하는 속도 감소량을 직접 조정할 수 있습니다.</p><div class="steps"><div class="step"><b>STEP 1</b><span>시험할 최대 단수 설정</span></div><div class="step"><b>STEP 2</b><span>단 분리 시 속도 감소량 설정</span></div><div class="step"><b>STEP 3</b><span>실험 실행</span></div><div class="step"><b>STEP 4</b><span>표와 그래프로 결과 분석</span></div></div>
+<div class="sim-card"><div class="sim-top"><h3>🚀 나만의 로켓 실험실</h3><p>조건을 바꾸고 실험을 실행하면, 아래 결과가 여러분의 실험값으로 채워집니다.</p></div><div class="sim-body">
+<div class="controls"><div class="control"><label for="maxStages">실험할 최대 단수 <output id="stageOut">20단</output></label><input id="maxStages" type="range" min="1" max="20" step="1" value="20"><div class="range-ends"><span>1단</span><span>20단</span></div></div><div class="control"><label for="loss">단 분리 시 속도 감소량 <output id="lossOut">12 km/h</output></label><input id="loss" type="range" min="0" max="30" step="1" value="12"><div class="range-ends"><span>0 km/h</span><span>30 km/h</span></div></div></div>
+<div class="condition-grid"><div class="condition"><b>3 kg</b><span>기본 로켓 질량</span></div><div class="condition"><b>0.5 kg</b><span>엔진 1개의 질량</span></div><div class="condition"><b>0.5 kg</b><span>연료통 1개의 질량</span></div><div class="condition"><b>교육용 수식</b><span>기준 속도에 분리 손실 반영</span></div></div>
+<p class="small">실험 조건: 로켓의 크기·출발 조건·날씨는 동일하게 유지합니다. 단수가 하나 늘어날 때마다 엔진 1개와 연료통 1개가 추가됩니다. 진행 막대와 로켓 애니메이션은 실험 순서를 보여 주는 화면 효과이며, 실제 비행 시간이나 비행 궤적을 계산하지 않습니다.</p>
+<div class="sim-actions"><button class="btn btn-primary" id="runBtn">실험 시작하기</button><button class="btn btn-secondary" id="saveBtn" disabled>이 결과 기록하기</button><button class="btn btn-secondary" id="resetBtn">초기화</button></div>
+<div class="progress-area" id="progressArea"><div class="progress-label"><span id="progressText">실험 준비 중…</span><span id="progressCount">0 / 20</span></div><div class="track"><span id="progressBar"></span></div></div><div class="rocket-stage" id="rocketStage"><div class="mini-rocket" aria-hidden="true">🚀</div></div>
+<div class="results" id="results"><div class="result-banner"><div><div class="label">이번 설정에서 가장 높은 계산 속도</div><h4 id="bestStage">-</h4><div class="result-note" id="bestNote"></div></div><div class="big-speed" id="bestSpeed">- km/h</div></div>
+<div class="chart-wrap"><p class="chart-title">단수별 계산 최고 속도 그래프</p><svg class="chart" id="chart" viewBox="0 0 700 285" role="img" aria-label="실험 결과 그래프"></svg><p class="chart-caption">파란색 표식: 1~11단 기존 모의실험 기준값 기반 · 주황색 표식: 12~20단 추세 확장값 · 빨간색 표식: 이번 설정에서 가장 높은 값</p></div>
+<div class="chart-title">실험 결과 표</div><div class="table-wrap"><table><thead><tr><th>로켓 단수</th><th>엔진 수</th><th>연료통 수</th><th>발사 전 질량</th><th>계산된 최고 속도</th><th>자료 구분</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+<div class="source-note" id="interpretation"></div>
+<div class="compare"><h4>나의 실험 기록 비교</h4><p class="small">속도 감소량을 변경하여 여러 차례 실험한 뒤 각 결과를 저장하고 비교하십시오.</p><div id="compareList" class="compare-empty">저장된 실험이 없습니다. 실험을 실행한 후 ‘이 결과 기록하기’를 선택하십시오.</div></div>
+</div></div></div>
+<details class="model-details"><summary>계산 방식 자세히 보기</summary><div class="model-formula"><p><b>질량은 어떻게 계산할까요?</b><br>기본 로켓의 질량은 3 kg입니다. 단수가 하나 늘어날 때마다 엔진 1개(0.5 kg)와 연료통 1개(0.5 kg)가 추가되므로, 발사 전 질량은 기본 질량에 추가된 엔진과 연료통의 질량을 더해 계산합니다.</p><p><b>속도는 어떻게 계산할까요?</b><br>기존 모의실험에서 얻은 단수별 기준 속도에 사용자가 설정한 단 분리 시 속도 감소량을 반영합니다. 계산식은 <b>vₙ = v₀,ₙ + (12 − L) × (n − 1)</b>입니다. 여기서 n은 로켓의 단수, L은 사용자가 설정한 속도 감소량, v₀,ₙ은 해당 단수의 기준 속도입니다.</p><p>이 계산을 통해 단수별 속도를 산출하고, 그중 가장 높은 값을 기록한 로켓을 확인합니다.</p></div></details>
+<details class="model-details"><summary>프로그램의 한계 자세히 보기</summary><div class="model-formula"><p>1~11단은 기존 모의실험에서 사용한 기준값을 바탕으로 계산합니다. 12~20단은 11단 이후 속도가 단수마다 6 km/h씩 감소한다고 가정해 이어 붙인 값으로, 실제 실험에서 측정한 결과가 아닌 <b>추세 확장값</b>입니다.</p><p>또한 프로그램은 로켓의 질량을 계산해 표에 표시하지만, 해당 질량을 속도 계산에 직접 반영하지는 않습니다. 실제 엔진의 추력과 연료 소모, 중력, 공기 저항, 연소 시간 등도 계산하지 않습니다.</p><p>따라서 이 프로그램은 실제 로켓의 성능이나 최적 설계를 예측하는 시뮬레이터가 아니라, 정해진 교육용 규칙 안에서 단수와 단 분리 시 속도 감소량에 따른 결과의 차이를 비교하기 위한 모형입니다. 결과를 해석할 때에는 이러한 한계를 함께 고려해야 합니다.</p></div></details>
+</section>
+<section class="section" id="meaning"><div class="section-head"><div class="num">04</div><h2>실험 결과가 알려주는 것은?</h2></div><p class="lead">가장 높은 속도를 기록하는 로켓은 설정한 실험 조건에 따라 달라질 수 있습니다.</p><p>단수가 증가하면 사용이 끝난 부분을 분리하여 질량을 줄일 수 있지만, 분리 과정에서 속도 손실이 발생할 수도 있습니다. 두 효과가 동시에 작용하므로 하나의 조건만으로 최적의 로켓을 판단하기는 어렵습니다.</p><p>실제 로켓을 설계할 때에도 속도만을 기준으로 삼지는 않습니다. 탑재할 인공위성이나 탐사 장비의 질량, 필요한 연료량, 구조적 안정성, 제작 비용 등을 종합적으로 고려해야 합니다.</p><div class="quiz"><h3>🧠 확인 문제</h3><b>단수가 많아지면 로켓의 속도도 항상 빨라질까요?</b><label><input type="radio" name="quiz" value="a"> 그렇습니다. 단수가 많을수록 항상 빨라집니다.</label><label><input type="radio" name="quiz" value="b"> 그렇지 않습니다. 실험 조건에 따라 결과가 달라질 수 있습니다.</label><button class="btn btn-dark" id="quizBtn">정답 확인하기</button><div class="answer" id="quizAnswer"></div></div><p class="lead">과학적 탐구는 정답을 확인하는 데서 끝나지 않습니다. 조건을 변화시키고 결과를 비교하며, 결과가 나타난 원인을 분석하는 과정이 중요합니다.</p><div class="callout"><strong>실험에서 가장 높은 속도를 기록한 로켓은 몇 단입니까?</strong><br>다양한 조건에서 실험을 진행하고, 도출한 결과를 서로 비교해 보십시오.</div></section>
+<section class="section" id="sources"><div class="section-head"><div class="num">05</div><h2>참고 자료</h2></div><p>로켓의 실제 비행 단계와 단 분리 과정을 확인하는 데 다음 자료를 참고하였습니다.</p><ol class="references"><li><b>한국항공우주연구원</b>, 「한국형발사체 누리호」. 누리호의 1·2·3단 구성과 발사 과정에 관한 자료.<br><a href="https://www.kari.re.kr/kor/contents/51" target="_blank" rel="noopener noreferrer">자료 확인하기</a></li></ol></section>
+</main>
+<footer class="footer"><div class="wrap"><h2>SPACE LAB · 다단 로켓 탐구</h2><p>읽고, 예상하고, 직접 실험하는 참여형 과학 잡지</p><div class="footline"></div><p>본 잡지의 실험 결과는 독자가 조건을 설정하고 프로그램을 실행하여 얻은 가상 결과입니다.</p><p>표시되는 속도는 교육용 모형에서 산출한 비교값이며, 실제 로켓의 비행 속도 또는 설계 기준을 의미하지 않습니다.</p><p>12~20단의 값은 추세 확장값이므로 기존 모의실험 기준값과 구분하여 해석해야 합니다.</p></div></footer>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const maxInput = $('maxStages');
+  const lossInput = $('loss');
+  const stageOut = $('stageOut');
+  const lossOut = $('lossOut');
+  const runBtn = $('runBtn');
+  const saveBtn = $('saveBtn');
+  const resetBtn = $('resetBtn');
+  const progressArea = $('progressArea');
+  const progressBar = $('progressBar');
+  const progressText = $('progressText');
+  const progressCount = $('progressCount');
+  const resultsEl = $('results');
+  let latestRun = null;
+  let savedRuns = [];
+  let busy = false;
+
+  // 기존 12 km/h 조건에서 확인된 1~11단 기준값을 사용합니다.
+  // 12단 이후는 기존 표시 하한(100 km/h) 아래의 추세를 이어 붙인 교육용 확장값입니다.
+  const referenceAtLoss12 = [123,129,131,132,130,128,124,120,115,109,103];
+  const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+  const clamp = (v,min,max) => Math.min(max,Math.max(min,v));
+
+  function referenceSpeed(stage) {
+    if (stage <= referenceAtLoss12.length) return referenceAtLoss12[stage-1];
+    // 10단→11단에서 관찰된 -6 km/h의 변화를 이후 단수에도 적용한 확장 규칙
+    return 103 - 6 * (stage - 11);
+  }
+  function getMass(stage) {
+    // 기본 질량 3 kg + 추가 단마다 엔진 0.5 kg 및 연료통 0.5 kg
+    return 3 + (stage - 1) * 1;
+  }
+  function getSpeed(stage, loss) {
+    // 12 km/h 기준값에서 단 분리 손실 설정의 차이를 단 분리 횟수만큼 반영
+    const adjusted = referenceSpeed(stage) + (12 - loss) * (stage - 1);
+    return Math.max(0, Math.round(adjusted));
+  }
+  function updateLabels() {
+    stageOut.textContent = `${maxInput.value}단`;
+    lossOut.textContent = `${lossInput.value} km/h`;
+  }
+  maxInput.addEventListener('input', updateLabels);
+  lossInput.addEventListener('input', updateLabels);
+  updateLabels();
+
+  function renderChart(rows) {
+    const svg = $('chart');
+    const W=700,H=285,L=48,R=20,T=18,B=42;
+    const plotW=W-L-R, plotH=H-T-B;
+    const values=rows.map(r=>r.speed);
+    let minV=Math.min(0,...values), maxV=Math.max(20,...values);
+    const pad=Math.max(10,(maxV-minV)*.12); minV=Math.max(0,minV-pad); maxV=maxV+pad;
+    const x=i=>L+(rows.length===1?plotW/2:i/(rows.length-1)*plotW);
+    const y=v=>T+(maxV-v)/(maxV-minV)*plotH;
+    let parts=[];
+    for(let i=0;i<=4;i++){
+      const v=minV+(maxV-minV)*i/4, yy=y(v);
+      parts.push(`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e9eef6" stroke-width="1"/>`);
+      parts.push(`<text x="${L-9}" y="${yy+4}" text-anchor="end">${Math.round(maxV-(maxV-minV)*i/4)}</text>`);
+    }
+    const points=rows.map((r,i)=>`${x(i)},${y(r.speed)}`).join(' ');
+    parts.push(`<polyline points="${points}" fill="none" stroke="#3478f6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+    const best=Math.max(...values);
+    rows.forEach((r,i)=>{
+      const fill=r.speed===best?'#ff806b':(r.stage>11?'#d89b42':'#3478f6');
+      parts.push(`<circle cx="${x(i)}" cy="${y(r.speed)}" r="${r.speed===best?6:4}" fill="${fill}" stroke="white" stroke-width="2"><title>${r.stage}단: ${r.speed} km/h · ${r.stage>11?'추세 확장값':'기준값 기반'}</title></circle>`);
+      if(rows.length<=10 || i===0 || i===rows.length-1 || (i+1)%2===0){
+        parts.push(`<text x="${x(i)}" y="${H-15}" text-anchor="middle">${r.stage}단</text>`);
+      }
+    });
+    parts.push(`<text x="${W-R}" y="${H-2}" text-anchor="end">단수</text>`);
+    svg.innerHTML=parts.join('');
+  }
+  function renderResults(run) {
+    const rows=run.rows;
+    const bestSpeed=Math.max(...rows.map(r=>r.speed));
+    const bestRows=rows.filter(r=>r.speed===bestSpeed);
+    const best=bestRows[0];
+    $('bestStage').textContent = bestRows.length>1 ? `${bestRows.map(r=>r.stage+'단').join(' · ')} 공동 최고` : `${best.stage}단 로켓`;
+    $('bestSpeed').textContent = `${bestSpeed} km/h`;
+    $('bestNote').textContent = `속도 감소량 ${run.loss} km/h · 1단부터 ${run.maxStages}단까지 계산` + (best.stage>11 ? ' · 최고 기록은 추세 확장값' : '');
+    $('resultRows').innerHTML=rows.map(r=>`<tr class="${r.speed===bestSpeed?'best':''}"><td>${r.stage}단${r.speed===bestSpeed?' ★':''}</td><td>${r.stage}개</td><td>${r.stage}개</td><td>${r.mass.toFixed(1)} kg</td><td>${r.speed} km/h</td><td>${r.stage<=11?'기준값 기반':'추세 확장값'}</td></tr>`).join('');
+    renderChart(rows);
+    const min=rows.reduce((a,b)=>a.speed<=b.speed?a:b);
+    let text=`이번 설정에서는 ${best.stage}단 로켓이 ${bestSpeed} km/h로 가장 높은 속도를 기록했습니다. `;
+    if(best.stage===run.maxStages) text+=`실험한 범위에서는 가장 높은 단수인 ${run.maxStages}단이 가장 높은 속도를 기록했습니다. 이는 더 높은 단수가 항상 유리하다는 의미가 아니며, 설정한 범위 내에서 확인된 결과입니다. `;
+    else text+=`실험한 범위 안에서는 ${best.stage}단 이후 더 높은 속도가 나타나지 않았습니다. `;
+    text+=`가장 낮은 기록은 ${min.stage}단의 ${min.speed} km/h입니다. 속도 감소량을 변경하여 다시 실험하고 결과의 변화를 비교하십시오.`;
+    if(rows.some(r=>r.stage>11)) text+=` 12단 이상은 기준값의 감소 추세를 확장한 값이므로, 기존 모의실험 기준값과 구분하여 해석해야 합니다.`;
+    if(rows.some(r=>r.mass!==3)) text+=` 참고로 질량은 별도로 산출해 표에 표시하지만, 현재 속도 계산식에는 직접 반영되지 않습니다.`;
+    $('interpretation').textContent=text;
+    resultsEl.classList.add('show');
+    saveBtn.disabled=false;
+  }
+  async function runExperiment() {
+    if(busy) return;
+    busy=true; runBtn.disabled=true; saveBtn.disabled=true;
+    const maxStages=Number(maxInput.value), loss=Number(lossInput.value);
+    const rows=Array.from({length:maxStages},(_,i)=>{
+      const stage=i+1;
+      return {stage,mass:getMass(stage),speed:getSpeed(stage,loss)};
+    });
+    latestRun={maxStages,loss,rows,created:new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})};
+    resultsEl.classList.remove('show');
+    progressArea.classList.add('show');
+    progressBar.style.width='0%';
+    const rocketStage=$('rocketStage');
+    rocketStage.classList.remove('launch');
+    void rocketStage.offsetWidth;
+    rocketStage.classList.add('launch');
+    for(let i=0;i<maxStages;i++){
+      progressText.textContent=`${i+1}단 로켓 모형 계산 중…`;
+      progressCount.textContent=`${i+1} / ${maxStages}`;
+      progressBar.style.width=`${(i+1)/maxStages*100}%`;
+      // 화면 진행 표시를 위한 지연이며, 실제 비행 시간을 계산하는 과정은 아닙니다.
+      await wait(55);
+    }
+    progressText.textContent='모든 로켓의 계산 결과가 산출되었습니다.';
+    renderResults(latestRun);
+    saveBtn.disabled=false;
+    runBtn.disabled=false;
+    busy=false;
+  }
+  function renderSavedRuns() {
+    const box=$('compareList');
+    if(!savedRuns.length){box.className='compare-empty';box.textContent='저장된 실험이 없습니다. 실험을 실행한 후 ‘이 결과 기록하기’를 선택하십시오.';return;}
+    box.className='table-wrap';
+    box.innerHTML=`<table><thead><tr><th>실험</th><th>최대 단수</th><th>분리 손실</th><th>최고 기록</th></tr></thead><tbody>${savedRuns.map((r,i)=>`<tr><td>실험 ${i+1}</td><td>${r.maxStages}단까지</td><td>${r.loss} km/h</td><td>${r.best.stage}단 · ${r.best.speed} km/h${r.best.stage>11?' (추세 확장값)':''}</td></tr>`).join('')}</tbody></table>`;
+  }
+  runBtn.addEventListener('click',runExperiment);
+  saveBtn.addEventListener('click',()=>{
+    if(!latestRun) return;
+    const best=latestRun.rows.reduce((a,b)=>a.speed>=b.speed?a:b);
+    savedRuns.push({...latestRun,best});
+    renderSavedRuns();
+    saveBtn.textContent='기록 저장 완료';
+    setTimeout(()=>saveBtn.textContent='이 결과 기록하기',1100);
+  });
+  resetBtn.addEventListener('click',()=>{
+    if(busy) return;
+    maxInput.value=20; lossInput.value=12; updateLabels(); latestRun=null; savedRuns=[];
+    resultsEl.classList.remove('show'); progressArea.classList.remove('show');
+    progressBar.style.width='0%'; saveBtn.disabled=true; renderSavedRuns();
+    $('rocketStage').classList.remove('launch');
+  });
+  $('quizBtn').addEventListener('click',()=>{
+    const picked=document.querySelector('input[name="quiz"]:checked');
+    const answer=$('quizAnswer'); answer.classList.add('show');
+    if(!picked) answer.textContent='먼저 답을 하나 선택해 주십시오.';
+    else if(picked.value==='b') answer.textContent='정답입니다. 단 분리에 따른 질량 감소 효과와 분리 과정의 손실이 함께 작용하므로 실험 조건에 따라 결과가 달라질 수 있습니다.';
+    else answer.textContent='다시 확인해 보십시오. 단수가 증가하면 분리 기회도 늘어나지만, 분리 손실과 구조의 질량도 함께 고려해야 합니다. 정답은 두 번째 항목입니다.';
+  });
+  renderSavedRuns();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>물 온도와 거품 가상 실험실</title>
+<style>
+:root{--bg:#fbf9f4;--ink:#1f2a2e;--head:#17403f;--mint:#2f9e8f;--soft:#e6f3ee;--line:#d9d4c7;--hl:#ffe08a;--a:#2f6fd6;--b:#d6453d}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;word-break:keep-all}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--mint);width:0;z-index:50}
+.page{max-width:720px;margin:0 auto;padding:0 20px 70px}
+.cover{padding:56px 0 30px;border-bottom:2px solid var(--head)}
+.kicker{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--mint);font-weight:800;font-size:14px;letter-spacing:.08em}
+.cover h1{font-size:clamp(32px,8vw,46px);line-height:1.25;color:var(--head);margin:10px 0 14px;font-weight:900;letter-spacing:-.5px}
+.cover p{margin:0;color:#41555a;font-size:18px}
+.toc{margin:22px 0 0;padding:16px 18px;background:var(--soft);border-radius:14px;font-size:15px}
+.toc b{color:var(--head)}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}
+.toc a span{font-family:ui-monospace,Menlo,monospace;color:var(--mint);font-weight:800;margin-right:8px}
+section{padding-top:44px}
+.num{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--mint);font-weight:800;font-size:15px}
+h2{margin:2px 0 14px;font-size:27px;line-height:1.35;color:var(--head);font-weight:900;letter-spacing:-.3px}
+p{margin:0 0 16px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:800;padding:0 1px}
+.box{background:var(--soft);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:16px}
+.box b{color:var(--head)}
+.hyp{display:grid;gap:10px;margin:14px 0}
+.hyp div{background:#fff;border:1px solid var(--line);border-left:5px solid var(--mint);border-radius:10px;padding:12px 14px;font-size:16px}
+.hyp small{display:block;color:var(--mint);font-weight:800;font-size:14px}
+.hyp textarea{margin-top:8px}
+.verdict{display:grid;gap:10px;margin:16px 0}
+.verdict div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px}
+.verdict .ok{border-left:5px solid var(--mint)}
+.verdict .no{border-left:5px solid #d6453d}
+.verdict .wait{border-left:5px solid #b9b3a3;color:#41555a}
+.verdict b{display:block;font-size:15px}
+.verdict .ok b{color:var(--mint)}
+.verdict .no b{color:#d6453d}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:600px){.pgrid{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-top:6px solid var(--mint)}
+.panel.A{border-top-color:var(--a)}.panel.B{border-top-color:var(--b)}
+.panel h3{margin:0 0 6px;font-size:19px;color:var(--head)}
+.row{margin-top:12px}
+.row label{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px;margin-bottom:4px}
+.row .v{color:var(--mint);font-size:14.5px;text-align:right;font-weight:800}
+.row small{display:block;color:#5b6b6f;font-size:12.5px;line-height:1.45;margin-top:2px}
+.ctrl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px}
+.ctrl .v{color:var(--mint);font-size:18px}
+.ctrl small{display:block;color:#5b6b6f;margin-top:4px;font-size:13.5px;line-height:1.5}
+input[type=range]{width:100%;accent-color:var(--mint);height:8px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:13px 20px;cursor:pointer;border:2px solid var(--head)}
+.go{background:var(--head);color:#fff}.go:active{opacity:.85}
+.ghost{background:#fff;color:var(--head)}
+.tools{position:sticky;top:0;z-index:20;background:rgba(251,249,244,.96);backdrop-filter:blur(6px);padding:10px 0;margin:6px 0 4px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.time{font-family:ui-monospace,Menlo,monospace;font-weight:800;background:var(--head);color:#fff;border-radius:999px;padding:6px 12px;font-size:14px}
+.status{font-weight:800;font-size:14px;color:var(--mint);padding:0 4px}
+.seg{display:flex;gap:6px}
+.seg button,.replay{padding:7px 11px;font-size:14px;border:1.5px solid var(--head);background:#fff;color:var(--head);border-radius:9px}
+.seg button.on{background:var(--head);color:#fff}
+.replay{background:var(--mint);color:#fff;border-color:var(--mint)}
+.hint{font-size:13.5px;color:#5b6b6f;margin:6px 0 0;line-height:1.6}
+#chart{width:100%;height:auto;aspect-ratio:640/340;background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:10px;display:block}
+.cups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cup{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.cup h3{margin:0;font-size:19px;color:var(--head)}
+.cup .lb{font-size:12.5px;color:#5b6b6f;margin-bottom:6px;line-height:1.5}
+.bk{width:70%;margin:4px auto 10px}
+.bk canvas{width:100%;height:auto;aspect-ratio:120/200;display:block}
+.m{display:flex;justify-content:space-between;font-size:13.5px;background:var(--soft);border-radius:8px;padding:5px 8px;margin-top:5px;gap:6px}
+.m b{color:var(--head);text-align:right}
+.note{margin-top:10px;font-size:13.5px;line-height:1.6;text-align:left;color:#33464a}
+.tw{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+th{background:var(--soft);color:var(--head)}
+td.cd{text-align:left;font-size:12.5px}
+textarea{width:100%;min-height:110px;font:inherit;font-size:16px;line-height:1.7;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+ul.q{margin:0 0 14px;padding-left:20px;font-size:16px}
+ul.q li{margin-bottom:6px}
+details{background:var(--soft);border-radius:14px;padding:14px 18px;margin:18px 0}
+summary{cursor:pointer;font-weight:800;color:var(--head);font-size:16px}
+details>*:not(summary){margin-top:14px}
+details p{margin:14px 0 0;font-size:16px}
+.lead{background:#fff;border-left:5px solid var(--mint);border-radius:10px;padding:10px 14px;font-weight:700;color:var(--head)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0 0}
+ol.steps li{counter-increment:s;position:relative;padding:2px 0 14px 42px;font-size:16px;line-height:1.75}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--mint);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.steps li b{color:var(--head)}
+ol.steps li small{display:block;color:#41555a;font-size:14.5px;margin-top:2px}
+.tie{background:#fff;border:1px dashed var(--mint);border-radius:12px;padding:12px 14px;font-size:15.5px;margin-top:6px}
+.tie b{color:var(--mint)}
+figure{margin:14px 0 0;background:#fff;border-radius:12px;padding:10px 10px 12px;border:1px solid var(--line)}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13.5px;color:#41555a;margin-top:6px;line-height:1.6}
+.idea{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15.5px;line-height:1.7}
+.idea h4{margin:0 0 6px;font-size:16.5px;color:var(--head)}
+.idea dl{margin:0;display:grid;grid-template-columns:78px 1fr;gap:4px 8px}
+.idea dt{font-weight:800;color:var(--mint);font-size:14px}
+.idea dd{margin:0}
+footer{margin-top:50px;padding-top:18px;border-top:2px solid var(--head);color:#5b6b6f;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="page">
+
+<header class="cover">
+<div class="kicker">생활 속 탐구 · 가상 실험실</div>
+<h1>따뜻한 물에서는<br>거품이 정말 더 잘 날까?</h1>
+<p>컵 크기도, 물의 양도, 온도도 마음대로. 현실에서는 하기 어려운 조건까지 가상 실험실에서 직접 바꿔 보며 거품의 비밀을 찾아봅니다.</p>
+<nav class="toc"><b>목차</b>
+<a href="#s1"><span>01</span>탐구 동기 및 목적</a>
+<a href="#s2"><span>02</span>가설 설정</a>
+<a href="#s3"><span>03</span>직접 실험해 보기</a>
+<a href="#s4"><span>04</span>결과 확인하기</a>
+<a href="#s5"><span>05</span>고찰 및 나의 생각</a>
+<a href="#s6"><span>06</span>한 걸음 더 알아보기</a></nav>
+</header>
+
+<section id="s1">
+<div class="num">01</div>
+<h2>탐구 동기 및 목적</h2>
+<p>샤워나 설거지를 할 때, 따뜻한 물에서는 <mark>거품이 풍성하고 더 잘 나는 것처럼</mark> 느껴졌고, 차가운 물에서는 거품이 잘 생기지 않는다고 느껴졌다. 그래서 거품의 양이 정말 물 온도 때문에 달라지는지 확인해 보고 싶었다.</p>
+<p>그런데 이런 실험을 현실에서 제대로 하려면 같은 용기, 정확한 온도, 같은 세기로 흔드는 일이 모두 필요해서 쉽지 않다. 그래서 <mark>누구나 조건을 자유롭게 바꿔 가며 실험해 볼 수 있는 가상 실험실</mark>을 만들었다.</p>
+<div class="box"><b>탐구 목적</b><br>물 온도가 비눗물 거품의 양과 유지 시간에 어떤 영향을 주는지 알아본다. 직접 실험해서 확인해 보자.</div>
+</section>
+
+<section id="s2">
+<div class="num">02</div>
+<h2>가설 설정</h2>
+<p>실험 전에 먼저 예상부터 적어 봤어요. <mark>예상이 맞았는지 틀렸는지</mark>는 실험이 끝난 뒤 05에서 확인해요.</p>
+<div class="hyp">
+<div><small>가설 1</small>따뜻한 물에서는 비누가 물에 더 잘 녹아들어 거품이 더 많이 생길 것이다.</div>
+<div><small>가설 2</small>따뜻한 물에서 만든 거품은 찬물에서 만든 거품보다 시간이 지나도 처음 크기를 더 잘 유지할 것이다.</div>
+</div>
+<div class="box"><b>나의 가설 적어 보기</b><br>위 가설을 참고해서, 내가 생각하는 가설을 직접 적어 보세요.</div>
+<div class="hyp">
+<div><small>가설 1을 내 말로 적어 보기</small><textarea id="uHyp1" placeholder="예: 따뜻한 물에서 거품이 더 많이 생길 것이다."></textarea></div>
+<div><small>가설 2를 내 말로 적어 보기</small><textarea id="uHyp2" placeholder="예: 따뜻한 물의 거품이 더 오래 유지될 것이다."></textarea></div>
+</div>
+<div class="box"><b>공정한 실험의 규칙</b> 이 실험실에서는 두 컵(A·B)의 모든 조건을 자유롭게 정할 수 있어요. 원인을 알아보려면, 두 컵의 조건 중 <b>딱 하나만</b> 다르게 두세요. 가설을 확인하려면 두 컵의 <b>물 온도만 다르게</b> 두고 나머지는 같게 맞추세요. (처음 설정이 바로 그 상태예요.)</div>
+</section>
+
+<section id="s3">
+<div class="num">03</div>
+<h2>직접 실험해 보기</h2>
+<p>컵 A와 컵 B의 조건을 각각 정하고 버튼을 누르면, <mark>두 컵이 동시에</mark> 정한 시간만큼 흔들리며 거품이 차오르고, 그 뒤 관찰 시간 동안 방울이 하나둘 터져요. 물의 양은 작은 컵부터 대형 저수지까지, 온도는 0~90°C까지 바꿀 수 있어요.</p>
+<div class="pgrid" id="panels"></div>
+<div class="ctrl"><label>관찰 시간 <span class="v" id="obsVal">5분</span></label><input type="range" id="obs" min="1" max="60" step="1" value="5"><small>흔든 뒤 얼마 동안 지켜볼지 정해요. 두 컵을 같은 시간 동안 관찰해요.</small></div>
+<div class="btns"><button class="go" onclick="runExperiment()">두 컵으로 실험 시작</button><button class="ghost" onclick="copyAB()">컵 B를 컵 A와 같게</button><button class="ghost" onclick="resetAll()">기록 초기화</button></div>
+<details open>
+<summary>▶ 왜 높이(cm)가 아니라 ‘배’로 재나요?</summary>
+<p>용기가 크면 같은 양의 거품도 낮아 보이고, 용기가 작으면 높아 보여서 <b>cm로는 공정하게 비교할 수 없어요.</b> 그래서 <mark>거품 부피가 처음 물 부피의 몇 배인지</mark>(거품 부피 ÷ 물 부피)로 재요. 이 값은 컵이 작든 대형 저수지든 똑같이 비교할 수 있어요. 용기는 거품이 넘치지 않을 만큼 충분히 크다고 생각해요.</p>
+<p>비누 양도 같은 이유로 <b>농도(%)</b>로 정해요. 50 mL에 2 mL와 큰 탱크에 2 mL는 전혀 다른 조건이니까요. 흔드는 세기도 물의 양에 맞춰 같은 세기로 흔든다고 생각해요.</p>
+</details>
+<p class="hint">실험 결과는 거품 연구에서 알려진 경향(온도·비누 농도·흔드는 에너지)을 바탕으로 계산하는 가상 모델이에요. 실제 측정값이 아니라, 조건을 바꿨을 때 거품이 어떻게 달라지는지 탐색하는 도구예요.</p>
+</section>
+
+<section id="s4">
+<div class="num">04</div>
+<h2>결과 확인하기</h2>
+<p>결과는 실험을 시작해야 나타나요. 두 컵의 <b>처음 거품 배율</b>과 <b>유지율</b>(처음 대비 관찰이 끝났을 때 남은 비율)을 비교해 보세요. 유지율이 가설 2를 확인하는 열쇠예요.</p>
+<div class="tools">
+<span class="time" id="timeBadge">0.0분</span>
+<span class="status" id="status">대기 중</span>
+<button class="replay" onclick="replay()">↻ 다시보기</button>
+<div class="seg"><button class="on" data-chart="bar" onclick="switchChart('bar')">막대</button><button data-chart="line" onclick="switchChart('line')">꺾은선</button></div>
+<div class="seg"><button class="on" data-speed="1" onclick="setSpeed(1,this)">1배속</button><button data-speed="2" onclick="setSpeed(2,this)">2배속</button><button data-speed="5" onclick="setSpeed(5,this)">5배속</button><button data-speed="10" onclick="setSpeed(10,this)">10배속</button></div>
+</div>
+<p class="hint">1배속에서는 관찰 1분이 약 6초로 줄어 보여요. 흔들기와 관찰이 모두 같은 배속으로 움직여요. 컵 옆 눈금은 ‘처음 물 높이의 몇 배’를 뜻해요.</p>
+<canvas id="chart" width="640" height="340"></canvas>
+<div class="cups" id="cups"></div>
+<div class="tw"><table><thead><tr><th>회차</th><th>컵</th><th>조건</th><th>처음</th><th>관찰 끝</th><th>유지율</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="box"><b>관찰 포인트</b> 두 컵에서 다른 점이 무엇인지 먼저 확인하세요. 한 가지만 다르게 했을 때만 그 차이의 원인을 말할 수 있어요.</div>
+</section>
+
+<section id="s5">
+<div class="num">05</div>
+<h2>고찰 및 나의 생각</h2>
+<p>가설 판정은 방금 한 실험 결과로 자동으로 나와요. 두 컵이 <b>물 온도만 다를 때</b>만 판정할 수 있어요.</p>
+<div class="verdict" id="verdict"><div class="wait"><b>아직 판정 전이에요</b>04에서 실험을 한 번 해 보면 결과에 따라 가설 1·2의 판정이 여기에 나타나요.</div></div>
+<p><b>스스로 생각해 보세요.</b></p>
+<ul class="q">
+<li>처음 거품 양과 유지율 중, 온도의 영향을 더 크게 받은 것은 무엇이었나요?</li>
+<li>내 예상과 달랐던 부분은 어디였고, 왜 그랬을지 설명해 보세요.</li>
+<li>물의 양이나 비누 농도를 바꾸면 결과가 달라졌나요?</li>
+</ul>
+<textarea placeholder="여기에 나의 생각을 적어 보세요."></textarea>
+</section>
+
+<section id="s6">
+<div class="num">06</div>
+<h2>한 걸음 더 알아보기</h2>
+<p>궁금한 제목을 눌러 펼쳐 보세요.</p>
+
+<details>
+<summary>▶ 거품은 어떻게 만들어질까요?</summary>
+<div class="lead">한 줄 요약: 비누는 물과 공기 사이에서 얇은 물막을 붙잡아 주는 역할을 해요.</div>
+<ol class="steps">
+<li><b>비누 분자는 올챙이처럼 생겼어요.</b> 머리는 물을 좋아하고, 꼬리는 물을 싫어하는 대신 공기와 기름을 좋아해요.</li>
+<li><b>흔들면 공기가 물속으로 들어가 공기방울이 생겨요.</b> 물만 있으면 방울이 금방 터져요. 물 표면은 팽팽하게 당겨 오므라들려는 힘(표면장력)이 있어서 방울을 크게 부풀리기 어렵기 때문이에요.<small>표면장력은 물방울이 동그랗게 맺히는 이유이기도 해요.</small></li>
+<li><b>비누 분자가 방울 표면에 줄을 서요.</b> 머리는 물 쪽, 꼬리는 공기 쪽을 향해요. 그러면 물 표면의 당기는 힘이 약해져서 방울이 쉽게 생겨요.</li>
+<li><b>방울 사이에 비누로 감싼 얇은 물막이 남아요.</b> 이 물막이 거품의 벽이에요. 벽이 늘어나 얇아진 곳은 비누가 듬성듬성해지는데, 그러면 그 자리가 더 팽팽해져서 주변의 물과 비누를 끌어당겨 얇아진 곳을 다시 메워 줘요. 그래서 거품이 바로 터지지 않아요.</li>
+</ol>
+<figure>
+<svg viewBox="0 0 340 170" role="img" aria-label="거품 벽의 단면: 공기, 비누층, 물, 비누층, 공기 순서">
+<rect x="60" y="62" width="270" height="46" fill="#bcdcf6" rx="4"/>
+<g stroke="#17403f" stroke-width="2.2" stroke-linecap="round">
+<line x1="75" y1="62" x2="75" y2="38"/><line x1="105" y1="62" x2="105" y2="38"/><line x1="135" y1="62" x2="135" y2="38"/><line x1="165" y1="62" x2="165" y2="38"/><line x1="195" y1="62" x2="195" y2="38"/><line x1="225" y1="62" x2="225" y2="38"/><line x1="255" y1="62" x2="255" y2="38"/><line x1="285" y1="62" x2="285" y2="38"/><line x1="315" y1="62" x2="315" y2="38"/>
+<line x1="75" y1="108" x2="75" y2="132"/><line x1="105" y1="108" x2="105" y2="132"/><line x1="135" y1="108" x2="135" y2="132"/><line x1="165" y1="108" x2="165" y2="132"/><line x1="195" y1="108" x2="195" y2="132"/><line x1="225" y1="108" x2="225" y2="132"/><line x1="255" y1="108" x2="255" y2="132"/><line x1="285" y1="108" x2="285" y2="132"/><line x1="315" y1="108" x2="315" y2="132"/>
+</g>
+<g fill="#2f9e8f">
+<circle cx="75" cy="66" r="7"/><circle cx="105" cy="66" r="7"/><circle cx="135" cy="66" r="7"/><circle cx="165" cy="66" r="7"/><circle cx="195" cy="66" r="7"/><circle cx="225" cy="66" r="7"/><circle cx="255" cy="66" r="7"/><circle cx="285" cy="66" r="7"/><circle cx="315" cy="66" r="7"/>
+<circle cx="75" cy="104" r="7"/><circle cx="105" cy="104" r="7"/><circle cx="135" cy="104" r="7"/><circle cx="165" cy="104" r="7"/><circle cx="195" cy="104" r="7"/><circle cx="225" cy="104" r="7"/><circle cx="255" cy="104" r="7"/><circle cx="285" cy="104" r="7"/><circle cx="315" cy="104" r="7"/>
+</g>
+<g font-size="13" font-weight="700" fill="#1f2a2e" font-family="sans-serif">
+<text x="6" y="30">공기</text><text x="6" y="90">물</text><text x="6" y="152">공기</text>
+</g>
+</svg>
+<figcaption>거품 벽을 옆에서 본 모습이에요. 초록 동그라미(머리)는 가운데 물을 향하고, 선(꼬리)은 바깥 공기 쪽으로 뻗어 있어요. 물을 비누층이 양쪽에서 샌드위치처럼 감싸고 있어요.</figcaption>
+</figure>
+<div class="tie"><b>우리 실험실에서는</b> 비누 농도와 흔드는 세기·시간을 바꿔 가며 처음 거품 배율이 어떻게 달라지는지 직접 확인해 보세요. 비누 농도를 0%로 해 보면 어떻게 될까요?</div>
+</details>
+
+<details>
+<summary>▶ 거품은 왜 사라질까요?</summary>
+<div class="lead">한 줄 요약: 거품은 시간이 지나면 저절로 무너지기 쉬운 상태예요. 무너지는 길은 크게 세 가지예요.</div>
+<ol class="steps">
+<li><b>흘러내려요.</b> 중력 때문에 거품 벽 속의 물이 아래로 줄줄 내려가요. 젖은 스펀지를 세워 두면 물이 밑으로 모이는 것과 비슷해요. 시간이 지나면 위쪽은 물이 빠져 점점 말라 가요.</li>
+<li><b>벽이 얇아져 터져요.</b> 물이 빠진 벽은 점점 얇아지고, 너무 얇아지면 견디지 못하고 터져요.</li>
+<li><b>방울이 합쳐져요.</b> 벽이 터지면 이웃한 두 방울이 한 방울로 합쳐져요. 그러면 방울은 점점 크고 듬성해져요.</li>
+<li><b>작은 방울은 줄고 큰 방울은 커져요.</b> 작은 방울 속 공기는 압력이 더 높아서, 벽을 통해 조금씩 큰 방울 쪽으로 옮겨 가요.<small>이 세 가지는 서로 이어져 있어요. 물이 흘러내려 벽이 얇아지면 합쳐지고 커지는 일이 더 빨라져요.</small></li>
+<li><b>대개 위에서부터 사라져요.</b> 위쪽 거품이 가장 먼저 물이 빠져 얇아지기 때문이에요.</li>
+</ol>
+<div class="tie"><b>우리 실험실에서는</b> 컵에서 맨 위쪽 방울부터 하나씩 터지는 모습을 볼 수 있어요. 온도가 거품이 오래 남는 정도에 어떤 영향을 주는지는, 컵 A와 B의 온도만 다르게 해서 직접 확인해 보세요.</div>
+</details>
+
+</section>
+
+<footer>물 온도와 거품 인터넷 잡지 · 조건을 바꿔 가며 배우는 가상 실험실</footer>
+</div>
+
+<script>
+const KEYS=['A','B'],names={A:'컵 A',B:'컵 B'},colors={A:'#2f6fd6',B:'#d6453d'};
+const DEF={A:{v:1.7,t:5,c:4,i:5,s:10},B:{v:1.7,t:45,c:4,i:5,s:10}};
+const $=id=>document.getElementById(id);
+const CW=120,CH=200,IL=7,IR=113,GB=194;
+let records=[],hist=[],runNo=0,obsRun=5,mode='bar',timer=null,el=0,speed=1,phase='idle',riseElapsed=0,lastT=0,shakeClock=0,unit=24;
+let rp={A:1,B:1};
+const states={},ctxs={};
+const ease=p=>1-Math.pow(1-p,3);
+const easeR=p=>(1-Math.exp(-2.4*p))/(1-Math.exp(-2.4));
+
+function fmtVol(ml){
+ if(ml<10)return ml.toFixed(1)+' mL';
+ if(ml<1000)return Math.round(ml)+' mL';
+ if(ml<1e6){const l=ml/1000;return (l<10?l.toFixed(1):Math.round(l))+' L';}
+ const m=ml/1e6;return (m<10?m.toFixed(1):Math.round(m).toLocaleString('ko-KR'))+' m³';
+}
+function sizeName(v){
+ const L=Math.pow(10,v)/1000;
+ if(L<0.18)return '종이컵보다 작음';
+ if(L<0.3)return '종이컵';
+ if(L<2)return '페트병';
+ if(L<20)return '양동이';
+ if(L<300)return '욕조';
+ if(L<100000)return '큰 물탱크';
+ if(L<2500000)return '수영장';
+ if(L<10000000)return '운동장';
+ return '대형 저수지';
+}
+function fmtMin(m){
+ if(m<1)return Math.round(m*60)+'초';
+ if(m<60)return m.toFixed(1)+'분';
+ return (m/60).toFixed(1)+'시간';
+}
+const SPEC=[
+ {id:'v',label:'물의 양',min:1,max:11,step:.1,fmt:p=>fmtVol(Math.pow(10,p.v))+' · '+sizeName(p.v),hint:'작은 컵부터 대형 저수지까지'},
+ {id:'t',label:'물 온도',min:0,max:90,step:1,fmt:p=>p.t+'°C',hint:'0°C ~ 90°C'},
+ {id:'c',label:'비누 농도',min:0,max:10,step:.1,fmt:p=>p.c.toFixed(1)+'% (비누 '+fmtVol(p.c/100*Math.pow(10,p.v))+')',hint:'물 부피 대비 비누 부피 비율'},
+ {id:'i',label:'흔드는 세기',min:1,max:10,step:1,fmt:p=>p.i+' / 10',hint:'물의 양에 맞춰 같은 세기로 흔들어요'},
+ {id:'s',label:'흔드는 시간',min:1,max:60,step:1,fmt:p=>p.s+'초',hint:'1초 ~ 60초'}
+];
+function getP(k){const p={};SPEC.forEach(s=>p[s.id]=+$(k+'_'+s.id).value);return p;}
+function updLabels(k){const p=getP(k);SPEC.forEach(s=>$(k+'_'+s.id+'_v').textContent=s.fmt(p));}
+function buildPanels(){
+ $('panels').innerHTML=KEYS.map(k=>`<div class="panel ${k}"><h3>${names[k]}</h3>`+SPEC.map(s=>`<div class="row"><label>${s.label}<span class="v" id="${k}_${s.id}_v"></span></label><input type="range" id="${k}_${s.id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${DEF[k][s.id]}"><small>${s.hint}</small></div>`).join('')+`</div>`).join('');
+ KEYS.forEach(k=>{SPEC.forEach(s=>$(k+'_'+s.id).addEventListener('input',()=>updLabels(k)));updLabels(k);});
+ $('obs').addEventListener('input',()=>{$('obsVal').textContent=$('obs').value+'분';});
+}
+function copyAB(){SPEC.forEach(s=>{$('B_'+s.id).value=$('A_'+s.id).value;});updLabels('B');}
+
+function model(p){
+ const air=1-Math.exp(-(p.i*p.s)/60);
+ const soap=p.c/(p.c+0.4);
+ const tf=0.75+0.5/(1+Math.exp(-(p.t-25)/18));
+ const E0=12*air*soap*tf;
+ const stab=p.c/(p.c+1);
+ const H=14*(0.5+stab)*Math.exp(-(p.t-5)*0.022)/(1+Math.max(0,p.t-60)/30);
+ return {E0,kk:Math.LN2/H,H};
+}
+function shown(r){return r.E0*Math.exp(-r.kk*el)*easeR(rp[r.key]);}
+
+function genBubbles(H0){
+ const arr=[];let tries=0;const maxN=Math.min(700,Math.round(H0*6));
+ while(arr.length<maxN&&tries<9000){
+  tries++;
+  const y=Math.random()*H0,k=H0>0?y/H0:0;
+  const r=2.3+k*3.4+Math.random()*2.2;
+  const x=IL+r+1+Math.random()*(IR-IL-2*r-2);
+  let ok=true;
+  for(const b of arr){const dx=b.x-x,dy=b.y-y,m=(b.r+r)*0.78;if(dx*dx+dy*dy<m*m){ok=false;break;}}
+  if(ok)arr.push({x,y,r,j:Math.random()*5,st:0,t0:0});
+ }
+ arr.sort((a,b)=>a.y-b.y);
+ return arr;
+}
+function genParticles(){
+ const a=[];for(let i=0;i<26;i++)a.push({x:IL+6+Math.random()*(IR-IL-12),y:GB-Math.random()*unit,r:.8+Math.random()*1.8,v:.3+Math.random()*.9});
+ return a;
+}
+function startPlay(){
+ records.forEach(r=>{states[r.key]={b:genBubbles(r.E0*unit),p:genParticles()};});
+ clearInterval(timer);el=0;phase='rise';rp={A:0,B:0};riseElapsed=0;shakeClock=0;lastT=performance.now();
+}
+function runExperiment(){
+ obsRun=+$('obs').value;
+ records=KEYS.map(k=>{const p=getP(k),m=model(p);const ratio=p.c===0?0:Math.exp(-m.kk*obsRun)*100;return {key:k,p,E0:m.E0,kk:m.kk,H:m.H,Eend:m.E0*Math.exp(-m.kk*obsRun),ratio:ratio};});
+ runNo++;records.forEach(r=>hist.push({no:runNo,key:r.key,p:r.p,E0:r.E0,Eend:r.Eend,ratio:r.ratio,obs:obsRun}));
+ const mE=Math.max(3,...records.map(r=>r.E0));unit=Math.min(46,185/(1+mE*1.05));
+ startPlay();renderAll();
+ $('s4').scrollIntoView({behavior:'smooth'});
+}
+function replay(){
+ if(!records.length){$('status').textContent='먼저 실험을 시작해 주세요';return;}
+ startPlay();renderAll();
+}
+function beginTimer(){
+ clearInterval(timer);
+ timer=setInterval(()=>{el=Math.min(obsRun,el+speed/120);if(el>=obsRun){clearInterval(timer);phase='done';}},50);
+}
+function resetAll(){clearInterval(timer);el=0;records=[];hist=[];runNo=0;phase='idle';rp={A:1,B:1};unit=24;KEYS.forEach(k=>delete states[k]);renderAll();}
+function setSpeed(n,b){speed=n;document.querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('on',x===b));}
+function switchChart(m){mode=m;document.querySelectorAll('[data-chart]').forEach(x=>x.classList.toggle('on',x.dataset.chart===m));}
+
+function note(r){
+ if(!r)return '실험을 시작하면 결과가 나타나요.';
+ if(r.E0<0.05)return '비누가 없어서 거품이 전혀 생기지 않았어요.';
+ const a=r.E0>=8?'처음 거품이 아주 많이 생겼어요.':r.E0>=4?'처음 거품이 꽤 많이 생겼어요.':r.E0>=1.5?'처음 거품이 적당히 생겼어요.':'처음 거품이 적게 생겼어요.';
+ return a+' '+obsRun+'분 뒤 처음의 '+r.ratio.toFixed(0)+'%가 남았고, 거품이 절반으로 줄어드는 데 약 '+fmtMin(r.H)+' 걸려요.';
+}
+function userVerdict(t,warmBetter,metric){
+ if(!t)return '';
+ const warm=/(따뜻|높은 온도|뜨거운)/.test(t);
+ const cold=/(찬물|차가운|낮은 온도)/.test(t);
+ const more=/(많|오래|유지|높|커|잘)/.test(t);
+ const less=/(적|빨리|낮|작|줄|덜)/.test(t);
+ let expect=null;
+ if(more&&!less)expect=true; else if(less&&!more)expect=false;
+ else return `<div class="wait"><b>내 가설 · 판단하기 어려워요</b>“${t}”<br>‘더 많은지/더 적은지’ 또는 ‘더 오래 남는지/더 빨리 줄어드는지’를 분명하게 적으면 판정할 수 있어요.</div>`;
+ if(cold&&!warm)expect=!expect;
+ const ok=(expect===warmBetter);
+ return `<div class="${ok?'ok':'no'}"><b>내 가설 · ${ok?'맞았어요':'틀렸어요'}</b>“${t}”<br>${metric} 기준으로 따뜻한 물이 ${warmBetter?'더 유리했어요.':'더 불리했어요.'}</div>`;
+}
+function renderVerdict(){
+ const el0=$('verdict');
+ if(records.length<2){el0.innerHTML='<div class="wait"><b>아직 판정 전이에요</b>04에서 실험을 한 번 해 보면 결과에 따라 가설 1·2의 판정이 여기에 나타나요.</div>';return;}
+ const [a,b]=records;
+ const same=['v','c','i','s'].every(k=>a.p[k]===b.p[k]);
+ if(!same||a.p.t===b.p.t){
+  el0.innerHTML='<div class="wait"><b>이번 실험은 판정할 수 없어요</b>두 컵이 <b style="display:inline">물 온도만 다르고</b> 나머지 조건(물의 양·비누 농도·흔드는 세기와 시간)이 같아야 가설을 확인할 수 있어요. 컵 B를 컵 A와 같게 맞춘 뒤, 온도만 바꿔서 다시 실험해 보세요.</div>';return;
+ }
+ const warm=a.p.t>b.p.t?a:b,cold=warm===a?b:a;
+ const g1=warm.E0>cold.E0,g2=warm.ratio>cold.ratio;
+ const t1=$('uHyp1').value.trim(),t2=$('uHyp2').value.trim();
+ el0.innerHTML=
+  `<div class="${g1?'ok':'no'}"><b>가설 1 · ${g1?'맞았어요':'틀렸어요'}</b>처음 거품은 ${warm.p.t}°C가 ${warm.E0.toFixed(1)}배, ${cold.p.t}°C가 ${cold.E0.toFixed(1)}배였어요.</div>`+
+  `<div class="${g2?'ok':'no'}"><b>가설 2 · ${g2?'맞았어요':'틀렸어요'}</b>${obsRun}분 뒤 남은 비율(유지율)은 ${warm.p.t}°C가 ${warm.ratio.toFixed(0)}%, ${cold.p.t}°C가 ${cold.ratio.toFixed(0)}%였어요.</div>`+
+  userVerdict(t1,g1,'처음 거품 양')+
+  userVerdict(t2,g2,'유지율');
+}
+function renderAll(){
+ const m={};records.forEach(r=>m[r.key]=r);
+ $('cups').innerHTML=KEYS.map(k=>{const r=m[k];
+  const lb=r?`${fmtVol(Math.pow(10,r.p.v))} · ${r.p.t}°C · 비누 ${r.p.c.toFixed(1)}%<br>흔들기 세기 ${r.p.i} × ${r.p.s}초`:'조건을 정하고 실험을 시작하세요';
+  return `<div class="cup"><h3 style="color:${colors[k]}">${names[k]}</h3><div class="lb">${lb}</div><div class="bk"><canvas id="cv${k}" width="240" height="400"></canvas></div><div class="m"><span>지금</span><b id="n${k}">0.0배</b></div><div class="m"><span>처음</span><b>${r?r.E0.toFixed(1)+'배':'-'}</b></div><div class="m"><span>관찰 끝</span><b>${r?r.Eend.toFixed(1)+'배':'-'}</b></div><div class="m"><span>유지율</span><b>${r?r.ratio.toFixed(0)+'%':'-'}</b></div><p class="note">${note(r)}</p></div>`}).join('');
+ KEYS.forEach(k=>{const c=$('cv'+k);const x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);ctxs[k]=x;});
+ $('rows').innerHTML=hist.map(h=>`<tr><td>${h.no}</td><td style="color:${colors[h.key]};font-weight:800">${h.key}</td><td class="cd">${fmtVol(Math.pow(10,h.p.v))} · ${h.p.t}°C · 비누 ${h.p.c.toFixed(1)}% · ${h.p.i}×${h.p.s}초 · 관찰 ${h.obs}분</td><td>${h.E0.toFixed(1)}배</td><td>${h.Eend.toFixed(1)}배</td><td>${h.ratio.toFixed(0)}%</td></tr>`).join('');
+ renderVerdict();
+}
+
+function drawBubble(c,x,y,rad,a){
+ c.beginPath();c.arc(x,y,rad,0,6.2832);
+ c.fillStyle='rgba(255,255,255,'+(0.82*a)+')';c.fill();
+ c.lineWidth=.8;c.strokeStyle='rgba(105,145,172,'+(0.75*a)+')';c.stroke();
+ if(rad>3){c.beginPath();c.arc(x-rad*.32,y-rad*.32,rad*.26,0,6.2832);c.fillStyle='rgba(255,255,255,'+a+')';c.fill();}
+}
+function glassPath(c){
+ c.beginPath();c.moveTo(IL,6);c.lineTo(IL,GB-6);c.quadraticCurveTo(IL,GB,IL+6,GB);
+ c.lineTo(IR-6,GB);c.quadraticCurveTo(IR,GB,IR,GB-6);c.lineTo(IR,6);
+}
+function tickStep(mx){for(const s of [0.5,1,2,5,10]){if(mx/s<=7)return s;}return 10;}
+function drawCup(k,now){
+ const c=ctxs[k];if(!c)return;
+ c.clearRect(0,0,CW,CH);
+ const r=records.find(q=>q.key===k),S=states[k];
+ const shaking=phase==='rise'&&r&&rp[k]<1;
+ c.save();
+ if(shaking){const a=1-rp[k]*.15,kc=shakeClock;c.translate(CW/2+Math.sin(kc/45+k.charCodeAt(0))*2*a,100+Math.sin(kc/31)*1.6*a);c.rotate(Math.sin(kc/70+k.charCodeAt(0))*.045*a);c.translate(-CW/2,-100);}
+ const waterTop=GB-unit;
+ const fp=r?shown(r)*unit:0;
+ c.save();
+ glassPath(c);c.closePath();c.clip();
+ const g=c.createLinearGradient(0,waterTop,0,GB);g.addColorStop(0,'#bcdcf6');g.addColorStop(1,'#86b9e6');
+ c.fillStyle=g;c.fillRect(IL,waterTop,IR-IL,GB-waterTop+4);
+ if(S&&r){
+  const ma=(shaking?1:Math.max(0,1-el/1.0))*.6;
+  const fast=shaking?3:1;
+  if(ma>0.01){c.fillStyle='rgba(255,255,255,'+ma+')';S.p.forEach(p=>{p.y-=p.v*fast;if(p.y<waterTop+3){p.y=GB-2;p.x=IL+6+Math.random()*(IR-IL-12);}c.beginPath();c.arc(p.x+(shaking?Math.sin(shakeClock/40+p.y)*2:0),p.y,p.r,0,6.2832);c.fill();});}
+ }
+ if(r&&S){
+  if(fp>1){c.fillStyle='#efede6';const bh=fp*.55;c.fillRect(IL,waterTop-bh,IR-IL,bh+2);}
+  S.b.forEach(b=>{
+   const want=b.y<=fp+(b.j-2.5);
+   if(b.st===0&&want){b.st=1;b.t0=now;}
+   else if(b.st===1&&!want){b.st=2;b.t0=now;}
+   else if(b.st===2&&now-b.t0>170){b.st=0;}
+   const sy=waterTop-b.y;
+   if(b.st===1){const p=Math.min(1,(now-b.t0)/150);drawBubble(c,b.x,sy,b.r*(0.4+0.6*ease(p)),p);}
+   else if(b.st===2){const p=(now-b.t0)/170;c.beginPath();c.arc(b.x,sy,b.r*(1+.45*p),0,6.2832);c.lineWidth=1;c.strokeStyle='rgba(105,145,172,'+((1-p)*.9)+')';c.stroke();}
+  });
+ }
+ if(!r||fp<=1){c.strokeStyle='#79ade0';c.lineWidth=1.2;c.beginPath();c.moveTo(IL,waterTop);c.lineTo(IR,waterTop);c.stroke();}
+ c.restore();
+ c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;c.beginPath();c.moveTo(IL+6,20);c.lineTo(IL+6,GB-20);c.stroke();
+ c.strokeStyle='#55696d';c.lineWidth=3;c.lineJoin='round';glassPath(c);c.stroke();
+ const mxE=Math.max(3,...(records.length?records.map(q=>q.E0):[6]));
+ const st=tickStep(mxE);
+ c.fillStyle='#55696d';c.strokeStyle='#55696d';c.lineWidth=1;c.font='8px sans-serif';c.textAlign='right';
+ for(let v=st;v<=mxE*1.05+0.001;v+=st){const y=waterTop-v*unit;if(y<12)break;c.beginPath();c.moveTo(IR-5,y);c.lineTo(IR,y);c.stroke();c.fillText((Number.isInteger(v)?v:v.toFixed(1))+'배',IR-7,y+3);}
+ c.restore();
+}
+
+function draw(){
+ const cv=$('chart'),x=cv.getContext('2d');x.clearRect(0,0,640,340);
+ const L=54,R=620,B=280,H=220;
+ const mx=Math.max(3,...records.map(r=>r.E0))*1.15;
+ x.font='bold 13px sans-serif';
+ for(let i=0;i<=5;i++){const y=B-H/5*i;x.strokeStyle='#e4dfd2';x.lineWidth=1;x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();x.fillStyle='#1f2a2e';x.textAlign='right';x.fillText((mx/5*i).toFixed(1),L-8,y+4);}
+ x.save();x.translate(14,B-H/2);x.rotate(-Math.PI/2);x.textAlign='center';x.fillStyle='#1f2a2e';x.fillText('거품 부피 (처음 물 부피의 몇 배)',0,0);x.restore();
+ if(!records.length){x.fillStyle='#5b6b6f';x.textAlign='center';x.font='15px sans-serif';x.fillText('실험을 시작하면 그래프가 그려져요',340,160);return;}
+ if(mode==='bar'){
+  const w=R-L,n0=records.length;
+  records.forEach((r,i)=>{const col=colors[r.key],cx=L+w*(i+.5)/n0,bw=58;
+   const n=shown(r),h0=r.E0/mx*H,hn=n/mx*H;
+   x.fillStyle=col+'44';x.fillRect(cx-bw,B-h0,bw*2,h0);
+   x.fillStyle=col;x.fillRect(cx-bw/2,B-hn,bw,hn);
+   x.fillStyle='#1f2a2e';x.textAlign='center';x.font='bold 14px sans-serif';x.fillText(names[r.key]+' · '+r.p.t+'°C',cx,B+22);
+   x.fillStyle=col;x.font='bold 13px sans-serif';x.fillText(n.toFixed(1)+'배',cx,B-hn-8);});
+  x.textAlign='left';x.fillStyle='#1f2a2e';x.font='12px sans-serif';x.fillText('연한 막대 = 처음 · 진한 막대 = 지금',L,18);
+ }else{
+  const stp=(R-L)/5;
+  for(let i=0;i<=5;i++){x.strokeStyle='#e4dfd2';x.beginPath();x.moveTo(L+stp*i,B-H);x.lineTo(L+stp*i,B);x.stroke();x.fillStyle='#1f2a2e';x.textAlign='center';x.font='bold 13px sans-serif';const mv=obsRun*i/5;x.fillText((Number.isInteger(mv)?mv:mv.toFixed(1))+'분',L+stp*i,B+22);}
+  records.forEach((r,i)=>{const col=colors[r.key];x.strokeStyle=col;x.lineWidth=3.5;x.beginPath();
+   for(let j=0;j<=100;j++){const m=obsRun*j/100;const h=r.E0*Math.exp(-r.kk*m);const px=L+(m/obsRun)*(R-L),py=B-h/mx*H;j?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();
+   const n=shown(r),px=L+(el/obsRun)*(R-L),py=B-n/mx*H;x.fillStyle=col;x.beginPath();x.arc(px,py,7,0,Math.PI*2);x.fill();
+   x.textAlign='left';x.font='bold 13px sans-serif';x.fillText(names[r.key]+' '+r.p.t+'°C',L+8+i*130,18);});
+ }
+}
+
+function loop(now){
+ const pn=performance.now();const dt=Math.min(100,Math.max(0,pn-lastT));lastT=pn;
+ if(phase==='rise'){
+  riseElapsed+=dt*speed;shakeClock+=dt*Math.min(speed,3);
+  let all=true,maxLeft=0;
+  records.forEach(r=>{rp[r.key]=Math.min(1,riseElapsed/(r.p.s*1000));if(rp[r.key]<1)all=false;maxLeft=Math.max(maxLeft,r.p.s*1000-riseElapsed);});
+  if(all){phase='run';beginTimer();}
+  $('status').textContent='흔드는 중… '+Math.max(0,maxLeft/1000/speed).toFixed(1)+'초 남음';
+ }
+ KEYS.forEach(k=>drawCup(k,now));
+ $('timeBadge').textContent=el.toFixed(1)+'분';
+ if(phase==='run')$('status').textContent=obsRun+'분 동안 관찰 중';
+ else if(phase==='done')$('status').textContent='관찰 끝 · 다시보기 가능';
+ else if(phase==='idle')$('status').textContent='대기 중';
+ records.forEach(r=>{const n=$('n'+r.key);if(n)n.textContent=shown(r).toFixed(1)+'배';});
+ draw();
+ requestAnimationFrame(loop);
+}
+window.addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
+buildPanels();
+renderAll();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>철수세미 온라인 잡지 모음</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 책상(desk) 위에 펼쳐진 잡지. PC = 두 쪽 펼침, 모바일 = 한 쪽. 스크롤 모드 = 한 줄 기사.
+   잡지마다 고유 색(--acc)을 갖고, 종이·잉크 색은 공통. 종이 질감의 단일 밝은 테마로 의도적으로 고정. */
+:root{
+  color-scheme: light;
+  --desk:#e6e1d6; --paper:#fffdf8; --ink:#1f2a30; --muted:#5f6a70; --line:#e2dbcd; --shade:#d3ccbe;
+  --acc:#1f7a6e; --acc2:#ff7a59; --tint:#eaf4f1;
+  --f-disp:'Jua','Nanum Gothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --f-body:'Nanum Gothic','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --bar-h:56px;
+}
+.m-doppler{--acc:#1f7a6e; --acc2:#ff7a59; --tint:#e6f3ef; --acc-ink:#0f3d38}
+.m-gd{--acc:#c2461d; --acc2:#1d2b3a; --tint:#f7ece0; --acc-ink:#5a2310}
+[hidden]{display:none!important}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0}img{max-width:100%}
+body{background:var(--desk); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+b{font-weight:700;background:linear-gradient(transparent 58%, color-mix(in srgb,var(--acc2) 35%,transparent) 58%);padding:0 2px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:var(--bar-h);display:flex;align-items:center;gap:12px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--f-disp);font-size:20px;letter-spacing:.02em;background:none;border:0;padding:0;white-space:nowrap}
+.brand span{color:var(--acc)}
+.bar .now{flex:1;min-width:0;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--desk)}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--paper);box-shadow:0 1px 3px rgba(40,30,10,.15);color:var(--acc)}
+.tocbtn{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 14px;font-size:14px;white-space:nowrap}
+@media (max-width:560px){body.reading .brand{display:none}body.reading .bar .now{display:block;flex:1;font-size:13px}.bar{gap:8px}.bar .now{display:none}.brand{font-size:18px;flex:1;text-align:left}.brand span{display:none}.seg button{padding:4px 9px;font-size:13px}.tocbtn{padding:5px 11px;font-size:13px}}
+
+/* ---------- home ---------- */
+#home{max-width:1080px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.home-h{font-family:var(--f-disp);font-size:clamp(30px,5vw,46px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+.home-sub{color:var(--muted);margin:0 0 32px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.mag-card{background:var(--paper);border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--shade),0 18px 40px -22px rgba(60,40,10,.45);display:flex;flex-direction:column;text-align:left;border:0;padding:0;transition:transform .2s}
+.mag-card:hover{transform:translateY(-4px) rotate(-.4deg)}
+.mag-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.mag-card .meta{padding:16px 20px 20px;display:grid;gap:4px}
+.mag-card .kicker{font-size:13px;letter-spacing:.12em;color:var(--acc)}
+.mag-card .t{font-family:var(--f-disp);font-size:24px;line-height:1.3}
+.mag-card .d{color:var(--muted);font-size:15px}
+.draft{margin-top:44px;background:var(--paper);border-radius:6px;padding-block:24px;padding-inline:clamp(16px,3vw,32px);border:1px dashed var(--shade)}
+.draft h2{font-family:var(--f-disp);font-weight:normal;font-size:24px;margin:0 0 4px}
+.draft .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px;margin-top:16px}
+.draft h3{font-family:var(--f-disp);font-weight:normal;font-size:18px;margin:0 0 6px;color:var(--acc)}
+.draft ul{margin:0;padding-left:18px}
+.draft li{margin:2px 0}
+.draft .tag{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.draft a{color:inherit}
+
+/* ---------- reader ---------- */
+#reader{position:relative}
+.stage{position:relative;height:calc(100dvh - var(--bar-h) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;
+  padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.spread{position:relative;display:flex;perspective:2200px}
+.slot{position:relative;width:var(--pw);height:var(--ph)}
+.two .slot.l{box-shadow:-10px 14px 30px -18px rgba(50,35,10,.5)}
+.two .slot.r{box-shadow:10px 14px 30px -18px rgba(50,35,10,.5)}
+.one .slot.l{display:none}
+.one .slot.r{box-shadow:0 14px 30px -18px rgba(50,35,10,.5)}
+.slot.empty{box-shadow:none!important}
+.page{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;overflow:hidden;backface-visibility:hidden}
+.two .slot.l .page,.two .leaf.l .page{background:linear-gradient(to left,rgba(60,40,10,.09),transparent 7%),var(--paper)}
+.two .slot.r .page,.two .leaf.r .page{background:linear-gradient(to right,rgba(60,40,10,.09),transparent 7%),var(--paper)}
+.pg-head{display:flex;justify-content:space-between;gap:8px;padding:14px 26px 0;font-size:12px;letter-spacing:.08em;color:var(--muted);white-space:nowrap;overflow:hidden}
+.pg-head span:last-child{overflow:hidden;text-overflow:ellipsis}
+.pg-body{flex:1;min-height:0;padding:10px 26px 0;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.pg-body.tall{overflow-y:auto}
+.pg-foot{padding:6px 26px 12px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.slot.l .pg-foot{text-align:left}.slot.r .pg-foot,.leaf .pg-foot{text-align:right}
+.page.cover .pg-head,.page.cover .pg-foot{display:none}
+.page.cover .pg-body{padding:0}
+.page.cover{background:var(--tint)!important}.page.cover .pg-body{overflow-y:auto}.cover-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.cover-txt{flex:1;display:flex;flex-direction:column;gap:10px;padding:28px 28px 24px}
+.cover-k{font-size:13px;letter-spacing:.14em;color:var(--acc)}
+.cover-t{font-family:var(--f-disp);font-size:clamp(30px,4.2vw,44px);line-height:1.2;color:var(--acc-ink);text-wrap:balance}
+.cover-s{font-family:var(--f-disp);font-size:22px;color:var(--acc-ink)}
+.cover-h{font-size:13px;letter-spacing:.12em;color:var(--acc);margin-top:8px}
+.cover-l{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cover-l li{border-top:1px solid color-mix(in srgb,var(--acc) 25%,transparent);padding-top:8px;font-size:16px}
+.cover-i{margin-top:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted);border-top:1px solid color-mix(in srgb,var(--acc) 30%,transparent);padding-top:10px}
+.leaf{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;z-index:5;pointer-events:none}
+.leaf .page{box-shadow:0 0 40px rgba(40,25,5,.25)}
+.nav{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.nav input{width:min(320px,48vw);accent-color:var(--acc)}
+.turn{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:44px;height:64px;border:0;border-radius:10px;background:color-mix(in srgb,var(--paper) 80%,transparent);font-size:26px;color:var(--acc);box-shadow:0 2px 8px rgba(40,30,10,.12)}
+.turn.prev{left:max(10px,env(safe-area-inset-left,0px))}.turn.next{right:max(10px,env(safe-area-inset-right,0px))}
+.turn:disabled{opacity:.25;cursor:default}
+.one .turn{top:auto;bottom:4px;transform:none;height:40px}
+
+/* scroll mode */
+#scroll{padding-block:0 80px}
+.scroll-hero{display:block;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/10;object-fit:cover}
+.article{max-width:720px;margin:0 auto;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px;background:var(--paper)}
+.scroll-wrap{background:var(--paper)}
+.article h2{scroll-margin-top:calc(var(--bar-h) + 16px)}
+
+/* ---------- content blocks ---------- */
+.blk-title{font-family:var(--f-disp);font-size:30px;line-height:1.25;margin:4px 0 0;color:var(--acc-ink);text-wrap:balance}
+.blk-sub{margin:0;color:var(--muted)}
+.byline{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin:0}
+h2.sec{font-family:var(--f-disp);font-weight:normal;font-size:23px;line-height:1.35;margin:6px 0 0;color:var(--acc-ink);text-wrap:balance}
+h2.sec .no{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--acc)}
+.pg-body p,.article p{margin:0}
+.lede{font-size:17px}
+ul.pts{margin:0;padding-left:20px;display:grid;gap:4px}
+.box{background:var(--tint);border-radius:8px;padding:2px 14px}
+.box summary{cursor:pointer;padding:8px 0;font-size:15px;color:var(--acc-ink)}
+.box[open]{padding-bottom:12px}
+.box p+p{margin-top:6px}
+.formula{font-family:var(--f-mono);font-size:14px;background:var(--paper);border-radius:6px;padding:8px 10px;overflow-x:auto}
+figure{margin:0}
+figure img{display:block;width:100%;border-radius:6px;max-height:300px;object-fit:cover}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:normal;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--muted)}
+.svgfig svg{width:100%;height:auto;display:block}
+
+/* ---------- widgets ---------- */
+.w{border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:10px;padding:12px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
+.w-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.w-h .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;color:#fff;background:var(--acc);padding:2px 8px;border-radius:4px}
+.w-h .t{font-family:var(--f-disp);font-size:18px}
+.w canvas{display:block;width:100%;border-radius:6px;background:var(--tint);touch-action:none}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.row label{font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row input[type=range]{flex:1;min-width:120px;accent-color:var(--acc)}
+.btn{border:1px solid color-mix(in srgb,var(--acc) 50%,var(--line));background:var(--paper);border-radius:8px;padding:4px 12px;font-size:14px}
+.btn.on,.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.stat{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.big{font-family:var(--f-disp);font-size:22px;color:var(--acc)}
+.endcard{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.msg{font-size:14px;min-height:3.2em;color:var(--acc-ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pad{display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,34px);gap:4px}
+.pad button{border:1px solid var(--line);background:var(--tint);border-radius:6px;font-size:16px}
+.reclist{display:grid;gap:6px}
+.reclist .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.reclist audio{height:32px;flex:1;min-width:180px}
+
+/* ---------- toc drawer ---------- */
+.toc{position:fixed;z-index:30;top:0;right:0;bottom:0;width:min(360px,92vw);background:var(--paper);box-shadow:-10px 0 40px rgba(40,30,10,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;
+  padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);padding-right:max(16px,env(safe-area-inset-right,0px));padding-left:20px}
+.toc.open{transform:none}
+.toc h2{font-family:var(--f-disp);font-weight:normal;font-size:22px;margin:0}
+.toc .x{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 12px);border:0;background:none;font-size:24px}
+.toc nav{overflow-y:auto;margin-top:12px;display:grid;gap:18px}
+.toc .mg{display:grid;gap:2px}
+.toc .mg-t{font-family:var(--f-disp);font-size:17px;color:var(--acc);border:0;background:none;text-align:left;padding:4px 0}
+.toc .it{display:flex;gap:10px;align-items:baseline;border:0;background:none;text-align:left;padding:5px 0;font-size:15px;border-bottom:1px dotted var(--line)}
+.toc .it span:first-child{flex:1}
+.toc .it .pn{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.toc .it.w-it{font-size:13px;color:var(--muted);padding-left:12px}
+.scrim{position:fixed;inset:0;z-index:25;background:rgba(30,25,15,.3);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.measure{position:absolute;left:-10000px;top:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.mag-card,.toc,.scrim{transition:none}}
+/* ---- 모음집용 추가 ---- */
+.g0{--acc:#c2461d;--acc2:#1d2b3a;--tint:#f7ece0;--acc-ink:#5a2310}
+.g1{--acc:#6b4a8a;--acc2:#e0a526;--tint:#efe9f5;--acc-ink:#352247}
+.g2{--acc:#2f5d8a;--acc2:#ff7a59;--tint:#e8eff6;--acc-ink:#15314d}
+.g3{--acc:#1f7a6e;--acc2:#ff7a59;--tint:#e6f3ef;--acc-ink:#0f3d38}
+.g4{--acc:#8a5a2f;--acc2:#2f5d8a;--tint:#f4ece2;--acc-ink:#45290f}
+.g5{--acc:#1f2a30;--acc2:#ff7a59;--tint:#e9ebec;--acc-ink:#1f2a30}
+body{word-break:keep-all}
+.grp-h{font-family:var(--f-disp);font-weight:normal;font-size:26px;margin:44px 0 14px;color:var(--acc)}
+.grp-h small{font-family:var(--f-body);font-size:14px;color:var(--muted);margin-left:8px}
+.cover-ph{width:100%;aspect-ratio:16/10;display:flex;align-items:flex-end;padding:20px;background:var(--acc);color:#fff;font-family:var(--f-disp);font-size:26px;line-height:1.25}
+.mag-card img{object-position:top}
+.cover-img{object-position:top}
+.pg-body.frame{padding:6px 12px 0}
+.clip{position:relative;overflow:hidden;flex:none}
+.clip iframe,.full iframe{position:absolute;left:0;top:0;width:100%;border:0;background:#fff}
+.full{position:relative;flex:1}.full iframe{height:100%}
+.s-frame{display:block;width:100%;max-width:1100px;margin:0 auto;border:0;background:#fff;height:85vh}
+.loading{margin:auto;color:var(--muted);font-size:14px}
+.orig{font-size:13px;color:var(--acc);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="bar">
+  <button class="brand" id="toHome" aria-label="서가로">철수세미 <span>온라인 잡지</span></button>
+  <div class="now" id="nowTitle"></div>
+  <button class="tocbtn" id="homeBtn" hidden>← 서가</button><button class="tocbtn" id="tocBtn" hidden>목차</button>
+  <div class="seg" id="modeSeg" hidden role="group" aria-label="읽기 방식">
+    <button id="mScroll" aria-pressed="true">스크롤</button><button id="mBook" aria-pressed="false">책 넘기기</button>
+  </div>
+</header>
+
+<main id="home">
+  <h1 class="home-h">2026 철수세미 잡지 모음</h1>
+  <p class="home-sub">철수세미 1학년 동아리원과 2학년 임원이 직접 탐구하고 만든 온라인 잡지예요. 주제가 비슷한 것끼리 묶었어요. 표지를 누르면 열려요.</p>
+  <div id="shelves"></div>
+</main>
+
+<main id="reader" hidden>
+  <div id="book" class="stage">
+    <button class="turn prev" id="prev" aria-label="이전 쪽">‹</button>
+    <div class="spread" id="spread"><div class="slot l" id="slotL"></div><div class="slot r" id="slotR"></div></div>
+    <button class="turn next" id="next" aria-label="다음 쪽">›</button>
+    <div class="nav"><input type="range" id="pageRange" min="0" max="1" value="0" aria-label="쪽 이동"><span id="pageLbl"></span></div>
+  </div>
+  <div id="scroll" hidden></div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="toc" id="toc" aria-label="목차"><button class="x" id="tocX" aria-label="닫기">×</button><h2>목차</h2><nav id="tocNav"></nav></aside>
+<div class="measure" id="measure"></div>
+
+<script>
+"use strict";
+/* 잡지 목록: 이 배열만 고치면 됩니다.
+   g: 묶음(주제), src: 웹진 파일 또는 링크(여러 개면 배열), cover: 서가 표지 이미지(없으면 색 표지) */
+const MAGS=[
+ {g:'사과 갈변',name:'김남윤',id:'10403',title:'물에 담그면 사과 갈변이 줄어들까?',src:'mags/kimnamyun.html'},
+ {g:'사과 갈변',name:'김래현',id:'',title:'랩으로 사과 갈변 막기',src:'mags/kimraehyun.html'},
+ {g:'사과 갈변',name:'이수민',id:'10122',title:'산·염기 용액과 사과 갈변',src:'mags/leesumin.html'},
+ {g:'사과 갈변',name:'이태윤',id:'10126',title:'사과가 갈색으로 변하기 전에',src:'mags/leetaeyun.html',cover:'covers/leetaeyun.jpg'},
+ {g:'유사과학 검증',name:'권지훈',id:'10302',title:'산성비 맞으면 대머리 된다고?',src:'mags/kwonjihun.html',cover:'covers/kwonjihun.jpg'},
+ {g:'유사과학 검증',name:'김태웅',id:'10913',title:'식물은 칭찬을 알아들을까?',src:'mags/kimtaewoong.html',cover:'covers/kimtaewoong.jpg'},
+ {g:'유사과학 검증',name:'유승환',id:'11025',title:'선인장은 전자파를 막아 줄까?',src:'https://ysh0307.github.io/science-world-magazine/'},
+ {g:'유사과학 검증',name:'최기웅',id:'10231',title:'산에 올라가면 지구가 둥근 게 보일까?',src:'mags/choigiwoong.html',cover:'covers/choigiwoong.jpg'},
+ {g:'물리·공학',name:'김승주',id:'10305',title:'로켓의 단수가 많을수록 더 빨라질까?',src:'mags/kimseungju.html',cover:'covers/kimseungju.jpg'},
+ {g:'물리·공학',name:'김유건',id:'11012',title:'쇠못 자화 탐구',src:'https://ygkim725-boop.github.io/ygkim725/'},
+ {g:'물리·공학',name:'이시우',id:'',title:'빛의 파장과 태양전지 발전량',src:'https://siwoo-0313.github.io/-1/'},
+ {g:'물리·공학',name:'허민서',id:'10332',title:'파도의 사이',src:['mags/heominseo/part1.html','mags/heominseo/part2.html'],orig:'mags/heominseo.html',cover:'covers/heominseo.jpg'},
+ {g:'물리·공학',name:'이담',id:'11028',title:'업사이클링 건축 단열',src:'https://leedam10315-hub.github.io/Club-Homepage5/'},
+ {g:'화학·소재',name:'임재환',id:'10429',title:'플라스틱의 두 번째 인생, 열분해 탐험',src:'mags/limjaehwan.html',cover:'covers/limjaehwan.jpg'},
+ {g:'화학·소재',name:'최준혁',id:'11231',title:'따뜻한 물에서는 거품이 더 잘 날까?',src:'mags/choijunhyuk.html',cover:'covers/choijunhyuk.jpg'},
+ {g:'수학·AI',name:'공민수',id:'10801',title:'주관적인 감상을 수치화할 수 있을까?',src:'mags/gongminsu.html',cover:'covers/gongminsu.jpg'},
+ {g:'수학·AI',name:'심건희',id:'10419',title:'AI는 왜 서로 다른 대답을 할까?',src:'mags/simgeonhee.html',cover:'covers/simgeonhee.jpg'},
+ {g:'2학년',name:'유성민',id:'20514',title:'소리와 술래잡기하는 법',src:'2grade/yusungmin/index.html#doppler',cover:'2grade/yusungmin/assets/cover-doppler.jpg'},
+ {g:'2학년',name:'유성민',id:'20514',title:'눈을 감고 산을 내려가는 법',src:'2grade/yusungmin/index.html#gd',cover:'2grade/yusungmin/assets/cover-gd.jpg'},
+ {g:'2학년',name:'박혁진',id:'',title:'LED 잡지',src:'https://jkarthj09.github.io/led-planck/'},
+];
+const GROUPS=[...new Set(MAGS.map(m=>m.g))];
+MAGS.forEach((m,i)=>{m.i=i;m.cls='g'+GROUPS.indexOf(m.g);m.srcs=[].concat(m.src);m.local=!/^https?:/.test(m.srcs[0])});
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const who=m=>(m.id+' '+m.name).trim();
+
+/* ---------- 서가 ---------- */
+$('#shelves').innerHTML=GROUPS.map(g=>{const list=MAGS.filter(m=>m.g===g);return `<h2 class="grp-h ${list[0].cls}">${g}<small>${list.length}권</small></h2><div class="shelf">`+
+  list.map(m=>`<button class="mag-card ${m.cls}" data-open="${m.i}">${m.cover?`<img src="${m.cover}" alt="${m.title} 표지" loading="lazy">`:`<div class="cover-ph">${m.title}</div>`}
+  <div class="meta"><span class="kicker">${g}</span><span class="t">${m.title}</span><span class="d">${who(m)}</span></div></button>`).join('')+'</div>'}).join('');
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{location.hash='m'+(+b.dataset.open+1)});
+
+/* ---------- 웹진 문서 다듬기 ----------
+   같은 사이트 안의 웹진은 iframe 문서를 직접 손봐서 쪽으로 자를 수 있게 함:
+   스크롤 모드 버튼 누르기, vh 높이를 고정값으로, 고정(fixed/sticky) 요소 풀기 */
+const VH=800;
+function prep(doc){
+  const sb=[...doc.querySelectorAll('button')].find(b=>b.textContent.trim()==='스크롤');if(sb)sb.click();
+  for(const sh of doc.styleSheets){let rules;try{rules=sh.cssRules}catch(e){continue}
+    const fix=list=>{for(const r of list){if(r.cssRules)fix(r.cssRules);if(!r.style)continue;
+      for(const p of ['height','min-height','max-height']){const v=r.style.getPropertyValue(p);if(/vh/.test(v))r.style.setProperty(p,v.replace(/([\d.]+)[dsl]?vh/g,(_,n)=>n*VH/100+'px'),r.style.getPropertyPriority(p))}}};
+    fix(rules)}
+  const st=doc.createElement('style');st.textContent='html,body{height:auto!important;min-height:0!important;overflow:visible!important}';doc.head.appendChild(st);
+  doc.querySelectorAll('body *').forEach(e=>{const p=getComputedStyle(e).position;if(p==='fixed'||p==='sticky')e.style.position='static'});
+  doc.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(!h.startsWith('#')&&!a.target)a.target='_top'});
+  return doc.documentElement.scrollHeight}
+// iframe을 불러와서 다듬은 뒤 콜백
+function load(f,src,cb){f.onload=()=>{let d=null;try{d=f.contentDocument}catch(e){}
+  if(!d||!d.body){cb(null);return}setTimeout(()=>{prep(d);setTimeout(()=>cb(d),150)},350)};f.src=src}
+
+/* 쪽 나누기: 문단·그림 같은 블록이 쪽 경계에서 잘리지 않게 끊는 위치를 고름 */
+const CUT='p,h1,h2,h3,h4,h5,li,figure,table,img,svg,canvas,pre,blockquote,section,article,details,input,label,.card,[class*=box],[class*=card]';
+const MEAS={};
+function measure(src,w,h){const key=src+'|'+w+'|'+h;if(MEAS[key])return MEAS[key];
+  return MEAS[key]=new Promise(res=>{const f=el('iframe');f.style.cssText=`position:absolute;left:-10000px;top:0;width:${w}px;height:${VH}px;border:0`;document.body.appendChild(f);
+    load(f,src,d=>{if(!d){f.remove();res(null);return}
+      const H=d.documentElement.scrollHeight;f.style.height=H+'px';
+      const tops=[...new Set([...d.querySelectorAll(CUT)].map(e=>Math.round(e.getBoundingClientRect().top+d.defaultView.scrollY)))].sort((a,b)=>a-b);
+      const cuts=[];let s=0;while(s<H-40){let n=s+h;const c=tops.filter(t=>t>s+h*0.45&&t<=s+h).pop();if(c&&n<H)n=c;cuts.push([s,Math.min(n,H)]);s=n}
+      const heads=[...d.querySelectorAll('h2')].map(x=>({t:x.innerText.replace(/\s+/g,' ').trim(),y:x.getBoundingClientRect().top+d.defaultView.scrollY})).filter(x=>x.t&&x.t.length<60);
+      f.remove();res({H,cuts,heads})})})}
+
+/* ---------- 책 ---------- */
+const R={i:-1,mode:store.get('zine-mode')||'book',pages:[],spread:0,two:false,ver:0};
+const reader=$('#reader'),book=$('#book'),slotL=$('#slotL'),slotR=$('#slotR'),spreadEl=$('#spread');
+function mkPage(M,cls){const pg=el('div','page '+(cls||''));const h=el('div','pg-head',`<span>철수세미 · ${M.g}</span><span>${who(M)}</span>`);const body=el('div','pg-body');const f=el('div','pg-foot');pg.append(h,body,f);return{el:pg,body,head:h,foot:f}}
+function sizeBook(){const vw=innerWidth,avail=book.clientHeight-48;R.two=vw>=960;
+  let ph,pw;if(R.two){ph=Math.min(860,avail);pw=Math.min(ph*0.72,(vw-130)/2);ph=Math.min(ph,pw/0.62)}else{pw=Math.min(vw-16,560);ph=Math.min(avail-40,pw*1.9)}
+  document.documentElement.style.setProperty('--pw',Math.floor(pw)+'px');document.documentElement.style.setProperty('--ph',Math.floor(ph)+'px');
+  book.classList.toggle('two',R.two);book.classList.toggle('one',!R.two)}
+function frameBox(M){const t=mkPage(M);t.body.classList.add('frame');const s=el('div','slot');s.appendChild(t.el);$('#measure').className='measure '+M.cls;$('#measure').appendChild(s);
+  const r={w:t.body.clientWidth-24,h:t.body.clientHeight-6};$('#measure').innerHTML='';return r}
+function coverPage(M,heads){const c=mkPage(M,'cover');const orig=M.orig||M.srcs[0];
+  c.body.innerHTML=`${M.cover?`<img class="cover-img" src="${M.cover}" alt="${M.title} 표지">`:''}<div class="cover-txt"><span class="cover-k">철수세미 · ${M.g}</span><span class="cover-t">${M.title}</span><span class="cover-s">${who(M)}</span>`+
+   (heads.length?`<span class="cover-h">이번 호에서는</span><ul class="cover-l">${heads.slice(0,4).map(x=>`<li>${x.t}</li>`).join('')}</ul>`:'')+
+   `<span class="cover-i">철수세미 온라인 잡지 · 2026 · <a class="orig" href="${orig}" target="_blank">원본 웹진 열기 ↗</a></span></div>`;return c}
+function endPage(M){const p=mkPage(M);const n=MAGS[M.i+1];p.body.innerHTML=`<div class="endcard" style="margin-top:auto;margin-bottom:auto;flex-direction:column;align-items:flex-start"><span class="blk-title">다 읽었어요!</span><span class="note">${who(M)} · ${M.title}</span>`+
+  (n?`<button class="btn primary" data-goto="${n.i}">다음 잡지 · ${n.title} (${n.name})</button>`:'')+`<button class="btn" data-goto="">서가로 돌아가기</button></div>`;
+  p.body.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>goHome(b.dataset.goto===''?'':'m'+(+b.dataset.goto+1)));return p}
+async function paginate(){const M=MAGS[R.i],v=++R.ver;const box=frameBox(M);const pages=[];let heads=[];
+  const parts=[];for(const src of M.srcs){parts.push(M.local?await measure(src,box.w,box.h):null)}
+  if(v!==R.ver)return null;
+  parts.forEach((r,k)=>{const src=M.srcs[k];
+    if(!r){const p=mkPage(M);p.body.classList.add('frame');p.body.innerHTML=`<div class="full"><iframe src="${src}" title="${M.title}"></iframe></div>`;p.src=src;pages.push(p);return}
+    r.heads.forEach(x=>heads.push({...x,page:pages.length+1+r.cuts.findIndex(c=>x.y<c[1])}));
+    r.cuts.forEach(([a,b])=>{const p=mkPage(M);p.body.classList.add('frame');p.slice={src,a,b,H:r.H};pages.push(p)})});
+  pages.forEach((p,k)=>p.foot.textContent=k+1);
+  const all=[coverPage(M,heads),...pages,endPage(M)];R.heads=heads;return all}
+// 쪽이 화면에 나올 때만 iframe을 넣음
+function fill(p){if(!p||!p.slice||p.body.firstChild)return;const s=p.slice;
+  const c=el('div','clip');c.style.height=(s.b-s.a)+'px';const f=el('iframe');f.setAttribute('scrolling','no');f.title=MAGS[R.i].title;
+  f.style.height=VH+'px';f.style.opacity='0';c.appendChild(f);p.body.appendChild(c);
+  load(f,s.src,d=>{if(d){f.style.height=s.H+'px';f.style.transform=`translateY(-${s.a}px)`}f.style.opacity='1'})}
+function spreadPages(s){if(!R.two)return[null,R.pages[s]];return[s===0?null:R.pages[2*s-1],R.pages[2*s]||null]}
+function maxSpread(){return R.two?Math.ceil((R.pages.length-1)/2):R.pages.length-1}
+function put(slot,p){slot.replaceChildren(...(p?[p.el]:[]));slot.classList.toggle('empty',!p);fill(p)}
+function show(s){R.spread=Math.max(0,Math.min(maxSpread(),s));const [l,r]=spreadPages(R.spread);put(slotL,l);put(slotR,r);
+  $('#prev').disabled=R.spread===0;$('#next').disabled=R.spread>=maxSpread();
+  const pr=$('#pageRange');pr.max=maxSpread();pr.value=R.spread;
+  const idx=R.two?[2*R.spread-1,2*R.spread].filter(i=>i>0&&i<R.pages.length):[R.spread].filter(i=>i>0);
+  $('#pageLbl').textContent=(idx.length?idx.join('–'):'표지')+' / '+(R.pages.length-1)}
+function anim(node,frames,ms){return node.animate(frames,{duration:ms,easing:'cubic-bezier(.4,.1,.3,1)',fill:'forwards'}).finished}
+// 넘어가는 종이는 복사본(웹진 부분은 빈 종이)
+function mkLeaf(p,side){const lf=el('div','leaf '+side);lf.style.left=(side==='l'||!R.two)?'0':'var(--pw)';const c=p.el.cloneNode(true);c.querySelectorAll('iframe').forEach(f=>f.remove());lf.appendChild(c);spreadEl.appendChild(lf);return lf}
+const flip=(lf,a,b,o,ms)=>anim(lf,[{transform:`rotateY(${a}deg)`,transformOrigin:o},{transform:`rotateY(${b}deg)`,transformOrigin:o}],ms);
+let busy=false;
+async function turn(dir){const t=R.spread+dir;if(busy||t<0||t>maxSpread())return;if(reduced){show(t);return}busy=true;
+  try{const [ol,or]=spreadPages(R.spread),[nl,nr]=spreadPages(t);
+    if(R.two){
+      if(dir>0){if(or){const lf=mkLeaf(or,'r');put(slotR,nr);await flip(lf,0,-90,'left center',260);lf.remove()}
+        if(nl){const lf=mkLeaf(nl,'l');await flip(lf,90,0,'right center',260);lf.remove()}}
+      else{if(ol){const lf=mkLeaf(ol,'l');put(slotL,nl);await flip(lf,0,90,'right center',260);lf.remove()}
+        if(nr){const lf=mkLeaf(nr,'r');await flip(lf,-90,0,'left center',260);lf.remove()}}
+    }else if(dir>0){const lf=mkLeaf(or,'r');put(slotR,nr);await flip(lf,0,-100,'left center',380);lf.remove()}
+    else{const lf=mkLeaf(nr,'r');await flip(lf,-100,0,'left center',380);lf.remove()}
+  }finally{busy=false;spreadEl.querySelectorAll('.leaf').forEach(x=>x.remove());show(t)}}
+
+/* ---------- 스크롤 ---------- */
+function scrollView(M){const box=$('#scroll');box.innerHTML='';const wrap=el('div','scroll-wrap');
+  wrap.innerHTML=`<div class="article"><p class="blk-title">${M.title}</p><p class="byline">철수세미 · ${M.g} · ${who(M)} · <a class="orig" href="${M.orig||M.srcs[0]}" target="_blank">원본 웹진 열기 ↗</a></p></div>`;
+  box.appendChild(wrap);
+  M.srcs.forEach(src=>{const f=el('iframe','s-frame');f.title=M.title;box.appendChild(f);
+    if(M.local)load(f,src,d=>{if(d){const fit=()=>{f.style.height=d.documentElement.scrollHeight+'px'};fit();setTimeout(fit,800)}});else f.src=src});
+  const e=endPage(M);const a=el('div','article');a.appendChild(e.body.firstChild);box.appendChild(a);R.heads=[]}
+
+/* ---------- 화면 전환 ---------- */
+async function layout(){const M=MAGS[R.i];reader.className=M.cls;$('#nowTitle').textContent=M.g+' · '+M.title;
+  $('#mBook').setAttribute('aria-pressed',R.mode==='book');$('#mScroll').setAttribute('aria-pressed',R.mode==='scroll');
+  if(R.mode==='book'){$('#scroll').hidden=true;$('#scroll').innerHTML='';book.hidden=false;sizeBook();
+    slotL.replaceChildren();slotR.replaceChildren(el('div','page','<p class="loading">쪽을 나누는 중이에요…</p>'));
+    const pages=await paginate();if(!pages)return;R.pages=pages;show(0)}
+  else{R.ver++;book.hidden=true;$('#scroll').hidden=false;slotL.replaceChildren();slotR.replaceChildren();scrollView(M);scrollTo(0,0)}
+  buildToc()}
+function buildToc(){const nav=$('#tocNav');nav.innerHTML='';const h=el('button','it','<span>← 서가(처음 화면)로</span>');h.onclick=()=>goHome('');nav.appendChild(h);
+  for(const g of GROUPS){const box=el('div','mg '+MAGS.find(m=>m.g===g).cls);box.appendChild(el('div','mg-t',g));
+    for(const m of MAGS.filter(x=>x.g===g)){const b=el('button','it',`<span>${m.title}</span><span class="pn">${m.name}</span>`);b.onclick=()=>goHome('m'+(m.i+1));box.appendChild(b);
+      if(m.i===R.i&&R.mode==='book')(R.heads||[]).forEach(x=>{const s=el('button','it w-it',`<span>${x.t}</span><span class="pn">${x.page}쪽</span>`);s.onclick=()=>{show(R.two?Math.ceil(x.page/2):x.page);closeToc()};box.appendChild(s)})}
+    nav.appendChild(box)}}
+function openToc(){$('#toc').classList.add('open');$('#scrim').classList.add('on')}
+function closeToc(){$('#toc').classList.remove('open');$('#scrim').classList.remove('on')}
+function route(){const m=/^m(\d+)$/.exec(location.hash.slice(1));const i=m?+m[1]-1:-1;
+  if(MAGS[i]){$('#home').hidden=true;reader.hidden=false;$('#tocBtn').hidden=false;$('#modeSeg').hidden=false;$('#homeBtn').hidden=false;document.body.classList.add('reading');R.i=i;layout();scrollTo(0,0)}
+  else{R.ver++;reader.hidden=true;$('#home').hidden=false;$('#tocBtn').hidden=true;$('#modeSeg').hidden=true;$('#homeBtn').hidden=true;document.body.classList.remove('reading');$('#nowTitle').textContent='';R.i=-1;slotL.replaceChildren();slotR.replaceChildren();$('#scroll').innerHTML=''}}
+function goHome(h){closeToc();if(h){location.hash=h}else{history.pushState('','',location.pathname);route()}scrollTo(0,0)}
+$('#toHome').onclick=()=>goHome('');$('#homeBtn').onclick=()=>goHome('');
+const setMode=m=>{if(R.mode!==m){R.mode=m;store.set('zine-mode',m);layout()}};
+$('#mBook').onclick=()=>setMode('book');$('#mScroll').onclick=()=>setMode('scroll');
+$('#tocBtn').onclick=openToc;$('#tocX').onclick=closeToc;$('#scrim').onclick=closeToc;
+$('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);
+$('#pageRange').oninput=e=>show(+e.target.value);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeToc();if(R.mode!=='book'||reader.hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
+let rt,lastW=innerWidth;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(R.i>=0&&R.mode==='book'&&Math.abs(innerWidth-lastW)>40){lastW=innerWidth;layout()}},300)});
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

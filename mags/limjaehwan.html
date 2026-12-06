@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>플라스틱의 두 번째 인생, 열분해 탐험</title><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Jua&display=swap" rel="stylesheet"><style>
+:root{--bg:#f4f6fb;--ink:#14213d;--mute:#56607a;--mk:#ffe27a;--pan:#14213d;--pbd:#14213d;--pt:#f4f6fb;--pm:#a9b4d0;--tb:#2b3a63;--yel:#ffd23f;--org:#ff8a3d;--mint:#5ee0c0;--gry:#9aa3bd;--sm:#c7cbe0;--sec:#ff6b4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1222;--ink:#e9edf8;--mute:#9aa6c4;--mk:#6b5a14;--pan:#18233f;--pbd:#33466f;--sec:#ff8a6e}}
+:root[data-theme="dark"]{--bg:#0c1222;--ink:#e9edf8;--mute:#9aa6c4;--mk:#6b5a14;--pan:#18233f;--pbd:#33466f;--sec:#ff8a6e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Batang','Nanum Myeongjo',Batang,serif;font-size:18px;line-height:1.95}
+article{max-width:540px;margin:0 auto;padding:30px 20px 60px}
+h1,h2,.big,.ttl{font-family:'Black Han Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:400}
+h1{font-size:38px;line-height:1.3;margin:0 0 18px}
+.lead{font-size:20px;color:var(--mute);margin:0 0 10px}
+p{margin:0 0 18px}
+mark{background:var(--mk);color:inherit;font-weight:700;padding:1px 5px;border-radius:5px}
+.sec{display:flex;align-items:center;gap:14px;margin:40px 0 14px}
+.sec span{flex:none;width:46px;height:46px;border-radius:50%;background:var(--sec);color:#fff;font-family:'Black Han Sans',sans-serif;font-size:26px;display:grid;place-items:center;line-height:1}
+h2{font-size:28px;line-height:1.35;margin:0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.vs div{border-radius:16px;padding:14px 14px 4px;font-size:16px;line-height:1.7}
+.vs b{display:block;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:21px;margin-bottom:2px}
+.vs .a{background:#ffd9cf;color:#5a1d0e}.vs .b{background:#cdf3e8;color:#0c4a3a}
+.note{font-size:15px;color:var(--mute)}
+
+.src{font-size:14px;color:var(--mute);line-height:1.7}
+dl{margin:0 0 18px}dt{font-family:'Black Han Sans',sans-serif;font-size:19px;margin-top:10px}dd{margin:0;font-size:16px}
+.flow{display:grid;gap:8px;margin:0 0 18px}.flow div{background:var(--pan);color:var(--pt);border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.7}.flow b{font-family:'Black Han Sans',sans-serif;font-weight:400;color:var(--yel)}
+.hero{font-size:44px;margin:0 0 8px}
+.box{border:3px solid var(--sec);border-radius:16px;padding:14px 16px 2px;margin:20px 0;font-size:16px;line-height:1.8}
+#lx{--bg:#e3f4ff;--card:#fff;--ink:#16324f;--mute:#4d6a86;--line:#b9d9ee;--yel:#ffc93c;--oil:#e08a00;--gas:#1fa88a;--char:#3a3a3a;--bad:#d93a40;--cool:#3d9bf0;--glass:#f4fbff;--on:#16324f;--onink:#fff;background:var(--bg);color:var(--ink);font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.55;border-radius:22px;padding:14px;margin:26px 0;border:3px solid var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #lx{--bg:#0f2236;--card:#18344d;--ink:#eaf5ff;--mute:#a5c0d6;--line:#2c5373;--glass:#1d3b55;--char:#9a9a9a;--on:#ffc93c;--onink:#16324f}}
+#lx h3,#lx h2{font-family:inherit;font-weight:400;line-height:1.3}#lx h3{font-size:26px;margin:0 0 2px}#lx .sub{color:var(--mute);margin:0 0 12px}
+#lx .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+#lx .say{background:var(--yel);color:#16324f;border-radius:16px;padding:10px 14px;min-height:64px;font-size:18px;margin-bottom:10px}
+#lx .say.bad{background:var(--bad);color:#fff}
+#lx svg{display:block;width:100%;height:auto}
+#lx .row{display:flex;gap:8px;flex-wrap:wrap}
+#lx .wl{margin:10px 0 6px}
+#lx button{font:inherit;color:var(--ink);background:var(--glass);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:48px;cursor:pointer;flex:1 1 0}
+#lx button[aria-pressed="true"]{background:var(--on);color:var(--onink);border-color:var(--on)}
+#lx button:focus-visible,#lx input:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+#lx .go{width:100%;flex:none;margin-top:12px;background:var(--cool);border-color:var(--cool);color:#fff;font-size:21px;min-height:56px}
+#lx input[type=range]{width:100%;height:36px;accent-color:var(--cool)}
+#lx .temp{display:flex;justify-content:space-between;align-items:baseline}
+#lx .temp b{font-size:30px}
+#lx .zone{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:0 2px}
+#lx .zone i{display:block}
+#lx .zl{display:flex;font-size:13px;color:var(--mute);margin-top:3px}
+#lx .zl span{text-align:center}
+#lx .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+#lx .stats div{background:var(--glass);border-radius:12px;padding:6px 2px;font-size:14px}
+#lx .stats b{display:block;font-size:22px}
+#lx #res{display:none;border-color:var(--yel)}
+#lx #res.show{display:block}
+#lx #res h2{margin:0 0 4px;font-size:24px}
+#lx .puff{opacity:0}
+#lx .smoke .puff{animation:up 1.6s infinite}
+#lx .puff:nth-child(2){animation-delay:.5s!important}#lx .puff:nth-child(3){animation-delay:1s!important}
+#lx .drip{opacity:0}#lx .dripping .drip{animation:fall .8s infinite}
+@keyframes up{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-34px)}}
+@keyframes fall{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(60px)}}
+@media (prefers-reduced-motion:reduce){#lx .smoke .puff,#lx .dripping .drip{animation:none;opacity:.7}}
+
+[hidden]{display:none!important}
+.cv{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 16px}
+.cvb{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;max-width:440px;border-radius:26px;padding:22px 20px 26px;text-align:center;color:#fff;background:linear-gradient(165deg,#16324f 0%,#1f5f8b 60%,#e8590c 130%);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.cvb:focus-visible{outline:4px solid #ffc93c;outline-offset:4px}
+.cvb .pill{display:inline-block;background:#ffc93c;color:#16324f;border-radius:20px;padding:2px 12px;font-size:14px;margin:0 4px}
+.cvb svg{display:block;width:78%;margin:14px auto 4px}
+.cvb .ct{font-family:'Black Han Sans',sans-serif;font-size:32px;line-height:1.3;margin:6px 0}
+.cvb .cs{font-size:16px;opacity:.92;line-height:1.6;margin:0 6px}
+.cvb .tap{margin-top:18px;display:inline-block;background:#fff;color:#16324f;border-radius:20px;padding:8px 18px;font-size:16px;animation:pl 1.6s infinite}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.cvb .tap{animation:none}}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;gap:8px;padding:8px 0;background:var(--bg)}
+.bar button,.tocx{font:inherit;cursor:pointer;border:2px solid var(--mute);background:var(--bg);color:var(--ink);border-radius:14px;padding:6px 14px;min-height:44px}
+#toc{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 40px}
+#toc .in{max-width:560px;margin:0 auto}
+#toc h2{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:28px;margin:6px 0 12px}
+#toc a{display:block;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--mute);padding:12px 4px;font-size:18px}
+#toc a b{display:inline-block;min-width:34px;color:#e8590c}
+</style></head><body><div id="cover" class="cv"><button class="cvb" id="open" aria-label="잡지 열기"><span class="pill">이번 호</span><span class="pill">화학 · 환경</span><svg viewBox="0 0 200 165" aria-hidden="true"><path d="M82 30H102V62L132 120Q138 136 122 136H62Q46 136 52 120L82 62Z" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M62 112H122L131 128Q134 136 122 136H62Q50 136 53 128Z" fill="#ffc93c"/><path d="M92 165C72 161 76 143 92 131C108 143 112 161 92 165Z" fill="#ff7a1a"/><path d="M92 30V16H156V72" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="156" cy="82" r="5" fill="#ffc93c"/><rect x="140" y="92" width="32" height="46" rx="7" fill="none" stroke="#fff" stroke-width="4"/><rect x="142" y="116" width="28" height="20" rx="5" fill="#e08a00"/></svg><span class="ct" style="display:block">플라스틱의 두 번째 인생<br>열분해 탐험</span><span class="cs" style="display:block">긴 구슬 목걸이를 열로 자르면 기름이 나온다고? 직접 실험하며 알아보는 열분해 이야기 ♻️🔥🛢️</span><span class="tap">👆 표지를 누르면 열려요</span></button></div><article id="art" hidden><div class="bar"><button id="tocb">☰ 목차</button><button id="cls" aria-label="표지로 돌아가기">× 표지</button></div><div class="hero">♻️🔥🛢️</div><h1>플라스틱의 두 번째 인생, 열분해 탐험</h1>
+<p class="lead">버려진 비닐봉지가 다시 기름으로 돌아온다면 믿어지나요? 비밀은 “열로 자르기”에 있어요. 🕵️</p>
+<div class="sec" id="s1"><span>1</span><h2>플라스틱, 왜 고민일까요? 🌊</h2></div>
+<p>플라스틱은 가볍고 튼튼하고 값도 싸서 우리 생활 곳곳에 쓰여요. 그런데 이 튼튼함 때문에 쓰고 버린 뒤에도 쉽게 사라지지 않아요. 폐플라스틱 중에는 <mark>폴리에틸렌(PE)과 폴리프로필렌(PP)</mark>이 가장 큰 비중을 차지한다고 알려져 있어요. 비닐봉지, 샴푸통, 도시락 용기가 대표적이에요.</p>
+<p>그래서 사람들은 플라스틱을 처리하는 여러 방법을 써 왔어요. 🧐</p>
+<dl><dt>♻️ 기계적 재활용</dt><dd>녹여서 다시 제품으로 만들어요. 하지만 여러 번 반복하면 플라스틱 품질이 떨어질 수 있어요.</dd><dt>🔥 소각</dt><dd>태워서 열을 얻지만 대기오염이 문제가 될 수 있어요.</dd><dt>🧪 열분해(화학적 재활용)</dt><dd>이 잡지의 주인공! 플라스틱을 작은 조각으로 쪼개 기름·가스 같은 자원으로 되돌려요.</dd></dl>
+<div class="sec" id="s2"><span>2</span><h2>플라스틱은 아주 긴 구슬 목걸이</h2></div>
+<p>비닐봉지도 도시락통도 아주 작은 알갱이가 끝없이 이어진 사슬로 되어 있어요. 과학자들은 이런 긴 사슬 물질을 <mark>고분자(폴리머)</mark>라고 불러요. 사슬이 길수록 딱딱한 고체가 돼요.</p>
+<p>이 사슬을 <mark>열로 짧게 자르면</mark> 중간 조각은 기름, 더 짧은 조각은 가스가 돼요. 이걸 열분해라고 불러요. 슬라이더를 움직여서 직접 잘라 보세요! 🎮</p>
+<div id="lx"><h3>🧪 플라스틱 변신 실험실</h3><p class="sub">플라스틱을 뜨겁게 해서 기름으로 바꿔 보세요!</p>
+
+<div class="card">
+<div id="say" class="say" aria-live="polite"></div>
+
+<svg viewBox="0 0 360 330" role="img" aria-label="열분해 장치: 플라스크, 식히는 관, 기름 병, 가스 풍선">
+<defs>
+<clipPath id="fc"><path d="M100 90H140V140L188 232Q196 252 176 252H64Q44 252 52 232L100 140Z"/></clipPath>
+<clipPath id="jc"><rect x="240" y="210" width="60" height="90" rx="10"/></clipPath>
+</defs>
+<rect x="0" y="300" width="360" height="4" fill="var(--line)"/>
+<rect x="88" y="288" width="64" height="12" rx="4" fill="var(--mute)"/>
+<g id="flame" transform="translate(120 298) scale(0 0)">
+<path d="M0 0C-26 -4 -20 -32 0 -48C20 -32 26 -4 0 0Z" fill="#ff7a1a"/>
+<path d="M0 0C-12 -2 -10 -16 0 -26C10 -16 12 -2 0 0Z" fill="#ffd23f"/>
+</g>
+<path d="M100 90H140V140L188 232Q196 252 176 252H64Q44 252 52 232L100 140Z" fill="var(--glass)"/>
+<g clip-path="url(#fc)">
+<rect id="pl" x="40" y="172" width="160" height="80" fill="#ffd84d"/>
+<rect id="ch" x="40" y="252" width="160" height="0" fill="var(--char)"/>
+</g>
+<path d="M100 90H140V140L188 232Q196 252 176 252H64Q44 252 52 232L100 140Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+<text id="inside" x="120" y="132" text-anchor="middle" font-size="14" fill="var(--mute)"></text>
+<rect x="96" y="78" width="48" height="14" rx="5" fill="var(--mute)"/>
+<path d="M120 78V56H270V205" fill="none" stroke="var(--line)" stroke-width="9" stroke-linejoin="round"/>
+<path id="cp" d="M170 56H250" fill="none" stroke="var(--cool)" stroke-width="9" stroke-dasharray="6 5" opacity="0"/>
+<text x="210" y="40" text-anchor="middle" font-size="13" fill="var(--mute)">식히는 관</text>
+<path d="M270 120H322V100" fill="none" stroke="var(--line)" stroke-width="7"/>
+<line id="bs" x1="322" y1="100" x2="322" y2="100" stroke="var(--mute)" stroke-width="2"/>
+<ellipse id="bl" cx="322" cy="92" rx="8" ry="8" fill="var(--gas)"/>
+<text x="322" y="142" text-anchor="middle" font-size="14" fill="var(--mute)">가스</text>
+<g id="dr"><circle class="drip" cx="270" cy="212" r="4" fill="var(--oil)"/></g>
+<g clip-path="url(#jc)"><rect id="oil" x="240" y="300" width="60" height="0" fill="var(--oil)"/></g>
+<rect x="240" y="210" width="60" height="90" rx="10" fill="none" stroke="var(--ink)" stroke-width="4"/>
+<text x="270" y="320" text-anchor="middle" font-size="14" fill="var(--mute)">기름</text>
+<g id="bp" class=""><circle class="puff" cx="112" cy="66" r="9" fill="#777"/><circle class="puff" cx="126" cy="60" r="11" fill="#555"/><circle class="puff" cx="120" cy="64" r="8" fill="#888"/></g>
+<g id="lp"><circle class="puff" cx="200" cy="52" r="8" fill="#e08a00" opacity=".6"/><circle class="puff" cx="214" cy="50" r="7" fill="#e08a00"/><circle class="puff" cx="206" cy="50" r="6" fill="#e08a00"/></g>
+</svg>
+
+<div class="stats" style="margin-top:8px">
+<div>🌡️<b id="tt">25°</b>온도</div>
+<div style="color:var(--oil)">🛢️<b id="so">0</b>기름</div>
+<div style="color:var(--gas)">🎈<b id="sg">0</b>가스</div>
+<div>⚫<b id="sc">0</b>숯</div>
+</div>
+</div>
+
+<div class="card">
+<div class="wl">① 어떤 플라스틱을 넣을까요?</div>
+<div class="row">
+<button class="pk" data-k="bag" onclick="pick('bag')">🛍️<br>비닐봉지</button>
+<button class="pk" data-k="box" onclick="pick('box')">🍱<br>도시락통</button>
+<button class="pk" data-k="foam" onclick="pick('foam')">📦<br>스티로폼</button>
+</div>
+<div class="wl">② 공기를 빼 볼까요? <small style="color:var(--mute)">(불이 못 붙는 질소를 넣어요)</small></div>
+<div class="row"><button id="air" onclick="S.air=!S.air;render()"></button></div>
+<div class="wl">③ 식히는 물을 켜면 증기가 기름이 돼요</div>
+<div class="row"><button id="cool" onclick="S.cool=!S.cool;render()"></button></div>
+<div class="wl temp">④ 온도를 정해요 <b id="tv">300°C</b></div>
+<input id="sl" type="range" min="0" max="700" step="10" value="300" aria-label="온도" oninput="S.target=+this.value;render()">
+<div class="zone"><i style="width:50%;background:#9bb3c7"></i><i style="width:14.3%;background:#ffd84d"></i><i style="width:14.3%;background:#35c28f"></i><i style="width:21.4%;background:#ef6b6b"></i></div>
+<div class="zl"><span style="width:50%">안 쪼개져요</span><span style="width:14.3%">느려요</span><span style="width:14.3%">딱!</span><span style="width:21.4%">너무 뜨거워</span></div>
+<button class="go" id="go" onclick="go()"></button>
+</div>
+
+<div id="res" class="card" aria-live="polite"></div>
+
+</div>
+<p>온도를 올릴수록 사슬이 더 잘게 잘리죠? 너무 많이 자르면 기름이 아니라 가스와 숯이 돼요. 그런데 꼭 지켜야 할 조건이 하나 더 있어요.</p>
+<div class="sec" id="s3"><span>3</span><h2>공기를 빼야 쪼개져요 💨</h2></div>
+<p>열분해의 정확한 뜻은 <mark>산소가 없거나 아주 적은 상태에서 열로 물질을 분해하는 것</mark>이에요. 공기 속 산소가 있으면 플라스틱은 쪼개지는 대신 불에 타서 연기가 돼요. 그래서 열분해는 공기를 뺀 통 안에서 해요. 위에서 공기 스위치를 켜 보세요.</p>
+<div class="vs">
+<div class="a"><b>태우기</b><p>공기 있음<br>결과: 연기</p></div>
+<div class="b"><b>열분해</b><p>공기 없음<br>결과: 기름, 가스</p></div>
+</div>
+
+<div class="sec" id="s4"><span>4</span><h2>열분해 여행 지도 🗺️</h2></div>
+<p>실제 열분해는 이런 순서로 진행돼요.</p>
+<div class="flow"><div><b>① 모으고 고르기</b><br>🧴 플라스틱을 모아 종류별로 나누고 이물질을 정리해요. 불순물이 적을수록 좋은 기름이 나와요.</div><div><b>② 가열하기</b><br>🔥 산소를 막은 반응기에서 뜨겁게 가열해요. 사슬이 끊어지며 증기가 생겨요.</div><div><b>③ 식히기</b><br>❄️ 증기를 차갑게 식히면 일부가 액체(열분해유)로 바뀌어요.</div><div><b>④ 나눠 담기</b><br>🛢️ 액체는 기름, 식어도 기체로 남는 건 가스, 타고 남은 고체는 찌꺼기(차르)예요.</div></div>
+<p>생긴 가스를 모아 반응기를 데우는 데 다시 쓰면 에너지를 아낄 수 있다고 보고한 연구도 있어요. 버리는 것 없이 알뜰하게 쓰는 셈이죠. 👍</p>
+<div class="sec" id="s5"><span>5</span><h2>온도와 시간이 결과를 바꿔요 ⏱️</h2></div>
+<p>열분해 연구는 대략 300°C에서 900°C까지 다양한 온도로 이뤄졌어요. 한 연구에서는 여러 플라스틱에서 기름을 얻기 좋은 온도가 약 500°C였어요. 일반적으로는 <mark>온도가 낮고 증기가 뜨거운 곳에 오래 머물수록 기름</mark>이 많이 생기고, <mark>온도가 높을수록 가스</mark>가 많아지는 경향이 있어요.</p>
+<p>가열 방식도 중요해요. 천천히 가열하면 기름이 많이 나오는 조건이 보고돼요(연구에서는 최대 95% 정도까지). 아주 빠르게 가열하면 기름보다 <b>왁스</b>가 많이 나오는데, 알맞은 <b>촉매</b>(반응을 돕는 물질)를 쓰면 왁스가 다시 쪼개져 기름이 되기도 해요. 1000°C 근처에서 아주 짧은 시간 가열해 플라스틱의 원료인 에틸렌을 되찾는 연구도 있어요. 🔬</p>
+<div class="box"><p>📌 위 슬라이더의 온도는 이해를 돕기 위해 단순하게 만든 값이에요. 실제 결과는 플라스틱 종류, 장치, 촉매에 따라 달라져요.</p></div>
+<div class="sec" id="s6"><span>6</span><h2>플라스틱 종류마다 달라요 🔍</h2></div>
+<p>플라스틱은 바닥의 ♻️ 숫자 마크로 종류를 알 수 있어요. 종류에 따라 열분해 결과가 크게 달라져요.</p>
+<p><b>PE·PP (2·4·5번)</b> 탄소와 수소로 이뤄진 플라스틱이라 기름이나 가스를 얻기 좋은 재료로 연구돼요. 폐플라스틱의 큰 비중을 차지하는 만큼 중요해요.</p>
+<p><b>PVC (3번)</b> 구조에 염소가 들어 있어요. 가열하면 염화수소(HCl)가 생겨서 기름을 오염시키고 장치를 부식시킬 수 있어요. 그래서 PVC가 섞이지 않게 하는 게 중요해요. ⚠️</p>
+<p><b>PET (1번, 페트병)</b> 열분해하면 가스는 주로 이산화탄소와 일산화탄소로 나온다고 알려져 있어요. 게다가 페트병은 이미 다시 녹여 쓰는 재활용 체계가 잘 갖춰져 있어요.</p>
+<div class="sec" id="s7"><span>7</span><h2>열분해로 얻는 것들 🎁</h2></div>
+<p><b>🛢️ 열분해유</b> 연료로 쓸 수 있는 기름이에요. 약간 손질하면 디젤 엔진에 쓸 수 있다고 보고한 연구도 있어요. 하지만 질소·산소·염소 같은 불순물이 섞이기 쉬워서 보통은 <mark>정제(깨끗하게 만드는 과정)</mark>가 더 필요해요.</p>
+<p><b>💨 가스</b> 메탄, 에탄, 프로판처럼 불에 타는 가스가 나와요. 반응기를 데우는 에너지로 쓸 수 있어요.</p>
+<p><b>⚫ 찌꺼기(차르)</b> 숯처럼 타고 남는 고체예요.</p>
+<div class="sec" id="s8"><span>8</span><h2>만능 해결책일까요? ⚖️</h2></div>
+<p>👍 한 연구에서는 섞인 폐플라스틱을 소각해 에너지를 얻는 것보다 열분해가 환경 영향이 낮게 나왔어요. 재활용하기 어려운 플라스틱에 새 길을 열어 줄 수 있어요.</p>
+<p>🤔 하지만 한계도 있어요. 불순물을 걸러 내는 정제에 비용과 에너지가 들고, 폐플라스틱은 종류와 상태가 제각각이라 결과를 일정하게 만들기 어려워요. 또 열분해유를 연료로 태우면 플라스틱이 다시 플라스틱이 되는 순환은 아니라는 비판도 있어요. 일부 연구에서는 기계적 재활용이 대부분의 환경 측면에서 더 낫다고 평가하기도 해요.</p>
+<p>그래서 가장 중요한 건 <mark>덜 쓰기 → 다시 쓰기 → 분리배출 잘하기</mark>예요. 열분해는 그다음 단계의 든든한 도우미예요. 🌱</p>
+<div class="sec" id="s9"><span>9</span><h2>우리 동아리 실험실 🔬</h2></div>
+<div class="box"><p>🧑‍🔬 <b>[여기에 직접 한 실험 기록을 넣어 주세요]</b><br>사용한 장치 사진, 사용한 플라스틱 종류, 눈으로 관찰한 변화, 느낀 점을 적어 보세요.</p></div>
+<div class="box"><p>⚠️ <b>안전 수칙</b> 열분해에서 나오는 증기와 가스는 불이 붙기 쉽고 몸에 해로울 수 있어요. 반드시 선생님이나 전문가의 지도 아래, 환기와 보호 장비가 갖춰진 곳에서만 해야 해요. 집에서 혼자 따라 하면 안 돼요!</p></div>
+<div class="sec" id="s10"><span>10</span><h2>용어 풀이 📖</h2></div>
+<dl><dt>고분자</dt><dd>작은 알갱이가 길게 이어진 큰 분자. 플라스틱이 대표적이에요.</dd><dt>촉매</dt><dd>반응을 쉽게 돕고 자신은 닳지 않는 물질이에요.</dd><dt>체류 시간</dt><dd>증기가 뜨거운 곳에 머무는 시간이에요.</dd><dt>차르</dt><dd>열분해 후 남는 숯 같은 고체예요.</dd></dl>
+<p><b>✨ 한 줄 정리:</b> 열분해는 산소 없이 가열해서 긴 플라스틱 사슬을 끊어 기름·가스로 바꾸는 방법이에요. 멋지지만 한계와 안전도 꼭 기억해요!</p>
+<p class="src">참고한 자료: PMC8157045(플라스틱 열분해 리뷰), PMC8769047(열분해유의 불순물), RSC Sustainability·Sustainable Energy &amp; Fuels·Environmental Science: Advances의 열분해 논문들, Environmental Management(2019) LCA 리뷰. 숫자와 조건은 연구마다 달라요.</p>
+</article><div id="toc" hidden role="dialog" aria-label="목차"><div class="in"><h2>목차</h2><a href="#s1"><b>1</b>플라스틱, 왜 고민일까요?</a><a href="#s2"><b>2</b>플라스틱은 아주 긴 구슬 목걸이</a><a href="#s3"><b>3</b>공기를 빼야 쪼개져요</a><a href="#s4"><b>4</b>열분해 여행 지도</a><a href="#s5"><b>5</b>온도와 시간이 결과를 바꿔요</a><a href="#s6"><b>6</b>플라스틱 종류마다 달라요</a><a href="#s7"><b>7</b>열분해로 얻는 것들</a><a href="#s8"><b>8</b>만능 해결책일까요?</a><a href="#s9"><b>9</b>우리 동아리 실험실</a><a href="#s10"><b>10</b>용어 풀이</a><button class="tocx" id="tocx" style="margin-top:16px">닫기 ×</button></div></div><script>
+const $=s=>document.querySelector(s);
+const K={bag:{y:1,c:'#ffd84d'},box:{y:.95,c:'#7fd1ff'},foam:{y:.85,c:'#f1f1f1'}};
+let S={kind:'bag',air:true,cool:false,target:300};
+function reset(){Object.assign(S,{temp:25,left:100,oil:0,gas:0,char:0,smoke:0,leak:0,run:false,done:false,phase:'idle'})}
+reset();
+function pick(k){if(S.run)return;S.kind=k;reset();render()}
+function go(){if(S.done){reset()}else{S.run=!S.run}render()}
+const MSG={
+idle:['준비하세요! ①~④를 고르고 “시작”을 눌러요.',0],
+cold:['아직 차가워요. 350°C는 넘어야 플라스틱이 쪼개져요.',0],
+burn:['🔥 불이 붙었어요! 공기가 있으면 쪼개지지 않고 타 버려요. ②에서 공기를 빼 봐요.',1],
+leak:['💨 기름 증기가 그냥 날아가요! ③에서 식히는 물을 켜요.',1],
+low:['천천히 쪼개지는 중이에요. 온도를 조금 더 올려 볼까요?',0],
+good:['딱 좋아요! 기름이 똑똑 떨어져요 🛢️',0],
+hot:['너무 뜨거워요! 기름 대신 가스와 숯이 많이 생겨요.',1],
+pause:['잠깐 멈췄어요. 설정을 바꾸고 다시 시작해 봐요.',0]};
+function tick(){
+ S.temp+=(S.target-S.temp)*.12;if(Math.abs(S.target-S.temp)<.5)S.temp=S.target;
+ if(S.run&&!S.done){
+  if(S.temp<350)S.phase='cold';
+  else{
+   const r=Math.min(S.left,.8+(S.temp-350)/150),T=S.temp;
+   S.left-=r;
+   if(S.air){S.smoke+=r;S.phase='burn'}
+   else{
+    let o=(T<450?.45:T<=550?.75:.3)*K[S.kind].y,g=T<450?.1:T<=550?.15:.45,c=Math.max(0,1-o-g);
+    S.gas+=r*g;S.char+=r*c;
+    if(S.cool){S.oil+=r*o;S.phase=T<450?'low':T<=550?'good':'hot'}else{S.leak+=r*o;S.phase='leak'}
+   }
+   if(S.left<=.01){S.left=0;S.done=true;S.run=false;S.phase='done'}
+  }
+ }else if(!S.done)S.phase=S.run?S.phase:(S.left<100?'pause':'idle');
+ render();
+}
+function render(){
+ document.querySelectorAll('.pk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.kind));
+ $('#air').setAttribute('aria-pressed',!S.air);$('#air').textContent=S.air?'공기가 있어요 💨 (눌러서 빼기)':'✔ 공기를 뺐어요 (질소 N₂)';
+ $('#cool').setAttribute('aria-pressed',S.cool);$('#cool').textContent=S.cool?'✔ 식히는 물 켜짐 💧':'식히는 물 꺼짐 (눌러서 켜기)';
+ $('#tv').textContent=S.target+'°C';
+ $('#go').textContent=S.done?'🔁 다시 하기':S.run?'⏸ 멈추기':'▶ 시작';
+ const pH=S.left*.8,cH=Math.min(40,S.char*.8);
+ $('#pl').setAttribute('y',252-cH-pH);$('#pl').setAttribute('height',pH);$('#pl').setAttribute('fill',K[S.kind].c);
+ $('#ch').setAttribute('y',252-cH);$('#ch').setAttribute('height',cH);
+ $('#inside').textContent=S.air?'공기 💨':'질소 N₂';
+ const f=S.temp>60?Math.min(1.1,S.temp/600):0;
+ $('#flame').setAttribute('transform',`translate(120 298) scale(${f} ${f})`);
+ const oH=Math.min(86,S.oil*1.15);$('#oil').setAttribute('y',300-oH);$('#oil').setAttribute('height',oH);
+ const br=8+Math.min(22,S.gas*.5);$('#bl').setAttribute('rx',br);$('#bl').setAttribute('ry',br);$('#bl').setAttribute('cy',100-br);
+ $('#bs').setAttribute('y2',100);
+ $('#cp').setAttribute('opacity',S.cool?1:0);
+ $('#bp').setAttribute('class',S.phase==='burn'?'smoke':'');
+ $('#lp').setAttribute('class',S.phase==='leak'?'smoke':'');
+ $('#dr').setAttribute('class',(S.cool&&['low','good','hot'].includes(S.phase))?'dripping':'');
+ $('#tt').textContent=Math.round(S.temp)+'°';
+ $('#so').textContent=Math.round(S.oil);$('#sg').textContent=Math.round(S.gas);$('#sc').textContent=Math.round(S.char);
+ const m=MSG[S.phase==='done'?'idle':S.phase]||MSG.idle;
+ $('#say').textContent=S.done?'실험이 끝났어요! 아래 결과를 봐요 👇':m[0];
+ $('#say').className='say'+(m[1]&&!S.done?' bad':'');
+ const R=$('#res');
+ if(S.done){
+  const o=Math.round(S.oil),st=o>=60?3:o>=40?2:o>=15?1:0;
+  const why=S.air?'공기가 있어서 대부분 타 버렸어요. 공기를 빼 보세요!':!S.cool?'식히는 물이 꺼져서 기름이 날아갔어요.':S.target>550?'너무 뜨거워서 가스와 숯이 많아졌어요.':S.target<450?'조금 낮은 온도라 기름이 덜 나왔어요. 450~550°C에 도전!':'공기 없이, 식히면서, 딱 좋은 온도! 최고예요!';
+  R.className='card show';
+  R.innerHTML=`<h2>${'⭐'.repeat(st)||'🌱'} 플라스틱 100 → 기름 ${o}</h2><p>가스 ${Math.round(S.gas)}, 숯 ${Math.round(S.char)}, 연기 ${Math.round(S.smoke)}, 날아간 증기 ${Math.round(S.leak)}</p><p>${why}</p>`;
+ }else R.className='card';
+}
+setInterval(tick,200);render();
+</script><script>(function(){var g=function(i){return document.getElementById(i)};
+g('open').onclick=function(){g('cover').hidden=true;g('art').hidden=false;window.scrollTo(0,0)};
+g('cls').onclick=function(){g('art').hidden=true;g('cover').hidden=false;window.scrollTo(0,0)};
+g('tocb').onclick=function(){g('toc').hidden=false};
+g('tocx').onclick=function(){g('toc').hidden=true};
+[].forEach.call(document.querySelectorAll('#toc a'),function(a){a.onclick=function(e){e.preventDefault();g('toc').hidden=true;var t=g(a.getAttribute('href').slice(1));if(t)t.scrollIntoView()}})})();</script></body></html>

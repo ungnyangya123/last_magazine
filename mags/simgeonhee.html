@@ -1,0 +1,302 @@
+
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI는 왜 서로 다른 대답을 할까? | 온라인 잡지</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9edf4;color:#182235;font-family:system-ui,'Noto Sans KR',sans-serif;line-height:1.8}
+.shell{max-width:1000px;margin:auto;background:#fbfaf6;box-shadow:0 10px 40px #17233b18}
+.top{position:sticky;top:0;background:#fbfaf6ed;padding:12px 5%;display:flex;justify-content:space-between;border-bottom:1px solid #e5e8ef;z-index:2}
+.top a,.chapter a,.sources a{color:#3157d5}
+.cover{min-height:560px;padding:55px 8%;background:radial-gradient(circle at 80% 25%,#395cba,#1b2a52 42%,#101a31 78%);color:white;display:flex;flex-direction:column;justify-content:space-between}
+.eyebrow,.kicker{letter-spacing:.12em;font-size:12px;font-weight:800;color:#1595a2}
+.cover .eyebrow{color:#78dce2}
+.cover h1{font-size:clamp(42px,8vw,76px);line-height:1.12;letter-spacing:-.05em}
+.cover p{color:#d1d9ed}
+.meta{border-top:1px solid #ffffff55;padding-top:15px;color:#cbd5e8;font-size:13px}
+.intro,.chapter,.sources{padding:48px 8%;border-bottom:1px solid #e5e8ef}
+.intro h2,.chapter h2,.sources h2{line-height:1.3}
+.chapter h2{font-size:clamp(27px,5vw,40px)}
+.lead{font-size:18px;color:#46536a}
+.note,.warn{padding:15px 18px;margin:20px 0;border-radius:0 12px 12px 0}
+.note{background:#edf2ff;border-left:4px solid #3157d5}
+.warn{background:#fff6e6;border-left:4px solid #e2a43a}
+.cards,.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
+.card,.step{background:white;border:1px solid #e5e8ef;border-radius:13px;padding:17px}
+.card strong{font-size:18px}
+.tag{color:#3157d5;font-size:12px;font-weight:bold}
+.flow{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:22px 0}
+.flow span{background:#edf2ff;padding:9px 13px;border-radius:9px;font-weight:bold}
+.quote{font-size:21px;font-weight:850;padding:20px 0;border-block:2px solid #182235;margin:26px 0}
+.toc{padding:40px 8%;background:#f2f4f8}
+.tocgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.toc a{padding:12px;background:white;border-radius:10px;text-decoration:none;color:#182235}
+.toc b{color:#3157d5;margin-right:10px}
+.footer{background:#101a31;color:#cbd5e8;text-align:center;padding:26px;font-size:13px}
+li{margin:8px 0}
+.activity{background:#f0f8f8;border:1px solid #b9dddd;border-radius:14px;padding:18px;margin:24px 0}
+.activity h3{margin-top:0}
+.activity button{border:0;border-radius:9px;background:#3157d5;color:white;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:7px 5px 7px 0}
+.activity input,.activity textarea{width:100%;padding:11px;border:1px solid #b9c5d5;border-radius:8px;font:inherit;margin:7px 0;background:white}
+.result{font-weight:700;color:#2448a8;margin-top:10px}
+.small{font-size:13px;color:#5b6678}
+@media(max-width:600px){
+.cover{min-height:500px;padding:38px 7%}
+.intro,.chapter,.sources{padding:36px 7%}
+.top{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="top"><b>AI INSIDE · SPECIAL ISSUE 01</b><a href="#contents">목차 ↑</a></nav>
+
+<header class="cover">
+<div>
+<div class="eyebrow">TECHNOLOGY · EASY GUIDE · 2026</div>
+<h1>AI는 왜<br>서로 다른<br>대답을 할까?</h1>
+<p>ChatGPT · Gemini · Grok<br>세 가지 AI를 비교하며 알아보는 인공지능 이야기</p>
+</div>
+<div class="meta">10419 심건희　 |　 GENERATIVE AI REPORT　 |　 10 CHAPTERS</div>
+</header>
+
+<section class="intro">
+<div class="kicker">EDITOR'S NOTE</div>
+<h2>같은 질문인데, 왜 답은 다를까?</h2>
+<p>ChatGPT, Gemini, Grok에게 똑같은 질문을 해도 답이 다를 때가 있다. 마치 같은 문제를 풀어도 친구마다 설명하는 방법이 다른 것과 비슷하다. AI마다 배운 자료와 답을 만드는 방법, 참고하는 정보가 다르기 때문이다. 이 잡지에서는 그 이유를 쉬운 예시로 알아본다.</p>
+<div class="note"><b>이번 잡지의 핵심 질문</b><br>AI는 어떻게 답을 만들고, 왜 서로 다른 답을 할까?</div>
+</section>
+
+<section class="toc" id="contents">
+<div class="kicker">CONTENTS</div>
+<h2>목차 · 10개의 질문</h2>
+<div class="tocgrid">
+<a href="#c1"><b>01</b> AI·머신러닝·딥러닝은?</a>
+<a href="#c2"><b>02</b> Gemini·ChatGPT·Grok 비교</a>
+<a href="#c3"><b>03</b> AI마다 답이 다른 이유</a>
+<a href="#c4"><b>04</b> 검색 기능의 역할</a>
+<a href="#c5"><b>05</b> 기업마다 전략이 다른 이유</a>
+<a href="#c6"><b>06</b> AI 안에는 어떤 차이가?</a>
+<a href="#c7"><b>07</b> 아키텍처란?</a>
+<a href="#c8"><b>08</b> 트랜스포머의 작동 방법</a>
+<a href="#c9"><b>09</b> 셀프 어텐션이란?</a>
+<a href="#c10"><b>10</b> 답변 차이의 진짜 이유</a>
+</div>
+</section>
+
+<article class="chapter" id="c1">
+<div class="kicker">CHAPTER 01 · BASIC CONCEPT</div>
+<h2>AI, 머신러닝, 딥러닝은<br>어떻게 연결될까?</h2>
+<p class="lead">세 단어는 모두 인공지능과 관련이 있다. 큰 개념부터 알아보자.</p>
+<div class="flow"><span>인공지능 AI</span> ⊃ <span>머신러닝</span> ⊃ <span>딥러닝</span></div>
+<h3>인공지능(AI)</h3>
+<p>컴퓨터가 사람의 일을 도와주도록 만드는 기술이다. 음성 인식, 번역, 사진 속 물건 찾기 등이 예다. 휴대폰에게 날씨를 물어보는 것도 AI를 이용하는 일이다.</p>
+<h3>머신러닝(Machine Learning)</h3>
+<p>컴퓨터가 많은 예시를 보고 규칙을 배우는 방법이다. 예를 들어 고양이 사진을 많이 보여 주면 컴퓨터는 고양이에게 자주 보이는 귀와 눈 모양 같은 특징을 배운다.</p>
+<h3>딥러닝(Deep Learning)</h3>
+<p>머신러닝의 한 종류다. 여러 단계로 정보를 살펴보며 복잡한 특징을 배우는 방법이다. 얼굴 인식이나 글을 만들어 주는 AI 등에 사용된다.</p>
+<div class="note"><b>한 줄 정리</b><br>AI는 큰 개념, 머신러닝은 자료에서 배우는 방법, 딥러닝은 여러 단계로 더 복잡하게 배우는 방법이다.</div>
+</article>
+
+<article class="chapter" id="c2">
+<div class="kicker">CHAPTER 02 · AI SERVICES</div>
+<h2>Gemini, ChatGPT, Grok<br>무엇이 다를까?</h2>
+<p class="lead">세 서비스 모두 질문에 답하거나 글을 만들어 주는 생성형 AI다. 하지만 만든 회사와 연결된 서비스가 다르다.</p>
+<div class="cards">
+<div class="card"><strong>Gemini</strong><div class="tag">Google</div><p>구글이 만든 AI다. 구글의 여러 서비스와 연결해 사용할 수 있다.</p></div>
+<div class="card"><strong>ChatGPT</strong><div class="tag">OpenAI</div><p>OpenAI가 만든 AI다. 질문 답변, 글쓰기, 코딩, 자료 정리 등을 도와준다.</p></div>
+<div class="card"><strong>Grok</strong><div class="tag">xAI</div><p>xAI가 만든 AI다. X의 공개 게시물이나 웹 검색을 참고해 최근 소식을 살펴볼 수 있다.</p></div>
+</div>
+<div class="warn"><b>기억할 점</b><br>어느 AI가 항상 가장 좋다고 말하기는 어렵다. 질문의 종류와 모델 버전, 사용한 기능에 따라 결과가 달라진다.</div>
+</article>
+
+<article class="chapter" id="c3">
+<div class="kicker">CHAPTER 03 · WHY ANSWERS DIFFER</div>
+<h2>왜 AI끼리의 답변은<br>서로 다를까?</h2>
+<p class="lead">같은 질문을 받아도 AI마다 배운 내용과 답을 만드는 방법이 다르기 때문이다.</p>
+<div class="steps">
+<div class="step"><b>① 배운 자료</b><p>AI마다 공부한 글과 자료의 종류가 다르다.</p></div>
+<div class="step"><b>② 답변을 배우는 방법</b><p>어떤 답을 좋은 답으로 배웠는지 기준이 다를 수 있다.</p></div>
+<div class="step"><b>③ 검색과 도구</b><p>답을 만들 때 찾아보는 인터넷 자료나 도구가 다를 수 있다.</p></div>
+<div class="step"><b>④ 단어를 고르는 방식</b><p>다음에 어떤 말을 이어 쓸지 계산하는 방법과 설정이 다르다.</p></div>
+</div>
+<p>예를 들어 “주말에 뭐 하면 좋을까?”라고 물어보자. 한 AI는 운동을 추천하고, 다른 AI는 영화를 추천할 수 있다. 둘 다 질문에 답했지만 배운 내용과 답을 고르는 방식이 다르기 때문이다.</p>
+<div class="note"><b>핵심 용어 · 정렬(Alignment)</b><br>AI가 사람의 요청을 잘 따르고 안전하게 답하도록 추가로 배우는 과정이다. 이 과정의 기준이 다르면 말투와 답변 방식도 달라질 수 있다.</div>
+</article>
+
+<article class="chapter" id="c4">
+<div class="kicker">CHAPTER 04 · SEARCH</div>
+<h2>검색 기능은 답변에<br>어떤 영향을 줄까?</h2>
+<p class="lead">AI가 이미 배운 내용만으로 답하기 어려울 때는 인터넷이나 외부 자료를 찾아볼 수 있다.</p>
+<p>AI가 공부를 마친 뒤에 일어난 일은 모를 수 있다. 예를 들어 오늘 발표된 뉴스는 예전 학습 자료에 없을 수 있다. 이럴 때 검색 기능으로 최신 자료를 찾아 답변에 참고한다.</p>
+<h3>RAG란?</h3>
+<p>RAG는 답변을 만들기 전에 질문과 관련된 자료를 먼저 찾고, 그 자료를 참고해 답하는 방법이다. 숙제를 할 때 책이나 자료를 찾아 읽은 뒤 답을 쓰는 것과 비슷하다.</p>
+<div class="flow"><span>질문</span> → <span>자료 찾기</span> → <span>자료 읽기</span> → <span>답변 만들기</span></div>
+<div class="warn"><b>기억할 점</b><br>검색 기능은 서비스와 설정에 따라 다르다. 모든 AI가 항상 같은 자료를 찾는 것은 아니다.</div>
+</article>
+
+<article class="chapter" id="c5">
+<div class="kicker">CHAPTER 05 · BUSINESS STRATEGY</div>
+<h2>기업들은 왜 서로 다른<br>AI 전략을 세울까?</h2>
+<p class="lead">각 기업은 자신이 가진 기술과 서비스를 활용해 AI를 발전시키려 한다.</p>
+<div class="cards">
+<div class="card"><strong>Google</strong><p>검색, 유튜브, 안드로이드 등 구글이 가진 여러 서비스와 AI를 연결할 수 있다.</p></div>
+<div class="card"><strong>OpenAI</strong><p>ChatGPT를 중심으로 대화형 AI를 발전시키고 여러 작업을 돕는 기능을 만든다.</p></div>
+<div class="card"><strong>xAI</strong><p>X와 연결해 공개 게시물과 최근 대화 흐름을 활용하는 기능을 제공한다.</p></div>
+</div>
+<h3>전략이 다른 이유</h3>
+<p>기업마다 가진 기술과 서비스가 다르고, 중요하게 생각하는 목표도 다르다. 축구팀마다 선수 구성과 전술이 다른 것처럼 AI를 개발하는 방향도 달라진다.</p>
+<div class="note"><b>생각해 보기</b><br>기업마다 가진 장점이 다르기 때문에 AI를 발전시키는 방법도 달라진다.</div>
+</article>
+
+<article class="chapter" id="c6">
+<div class="kicker">CHAPTER 06 · INSIDE THE MODEL</div>
+<h2>AI 내부에는 어떤<br>차이가 있을까?</h2>
+<p class="lead">겉으로 보이는 대화창은 비슷하지만, AI 안에서 답을 만드는 방법은 서로 다를 수 있다.</p>
+<h3>1. 모델의 구조와 크기</h3>
+<p>AI는 여러 계산 단계로 이루어져 있다. 각 AI는 이 단계의 구성이나 크기가 다를 수 있다. 다만 기업이 모든 정보를 공개하지 않아 정확히 비교하기는 어렵다.</p>
+<h3>2. 가중치</h3>
+<p>가중치는 AI가 공부하면서 조정하는 아주 많은 숫자다. 이 숫자들이 달라지면 같은 질문에도 다른 답을 만들 수 있다.</p>
+<h3>3. 사람의 피드백</h3>
+<p>사람들이 AI의 답을 보고 어떤 답이 더 도움이 되는지 평가할 수 있다. AI는 이런 평가를 바탕으로 답하는 방법을 더 배운다.</p>
+<h3>4. 한 번에 참고하는 정보</h3>
+<p>AI가 한 번에 참고할 수 있는 질문과 자료의 양에도 차이가 있다. 긴 글을 다룰 때 도움이 되지만, 이 양이 많다고 답이 무조건 정확한 것은 아니다.</p>
+<div class="warn"><b>주의할 점</b><br>AI를 사람의 뇌에 비유하면 이해하기 쉽지만, 실제 AI가 사람처럼 생각한다고 볼 수는 없다.</div>
+</article>
+
+<article class="chapter" id="c7">
+<div class="kicker">CHAPTER 07 · ARCHITECTURE</div>
+<h2>아키텍처란 무엇일까?</h2>
+<p class="lead">아키텍처는 어떤 시스템이 어떤 부품으로 이루어져 있고, 부품들이 어떻게 연결되는지 보여 주는 설계도다.</p>
+<div class="quote">“아키텍처는 건물의 설계도처럼, 시스템의 전체 구조를 정리한 것이다.”</div>
+<p>건물을 지을 때 방과 계단, 문을 어디에 둘지 먼저 설계하는 것처럼 AI도 정보를 계산하고 처리하는 구조가 필요하다. 이런 구조를 아키텍처라고 한다.</p>
+<h3>트랜스포머가 중요한 이유</h3>
+<p>트랜스포머는 문장 속 단어들이 서로 어떤 관계인지 살펴보는 데 강점이 있는 AI 구조다. 2017년에 소개된 뒤 많은 언어 AI의 발전에 큰 영향을 주었다.</p>
+<div class="note"><b>기억할 점</b><br>트랜스포머는 중요한 AI 구조이지만, 모든 AI가 똑같은 구조를 사용하는 것은 아니다.</div>
+</article>
+
+<article class="chapter" id="c8">
+<div class="kicker">CHAPTER 08 · TRANSFORMER FLOW</div>
+<h2>트랜스포머는 어떻게<br>정보를 처리할까?</h2>
+<p class="lead">간단하게 다섯 단계로 나누어 살펴보자. 실제 AI는 이보다 더 복잡하다.</p>
+<div class="steps">
+<div class="step"><b>① 문장 나누기</b><p>문장을 작은 단위인 토큰으로 나눈다. 단어 하나가 토큰 하나일 수도 있고 아닐 수도 있다.</p></div>
+<div class="step"><b>② 숫자로 바꾸기</b><p>각 토큰을 컴퓨터가 계산할 수 있는 숫자 정보로 바꾼다.</p></div>
+<div class="step"><b>③ 관계 살펴보기</b><p>문장 안에서 어떤 단어들이 서로 관련 있는지 계산한다.</p></div>
+<div class="step"><b>④ 정보 다듬기</b><p>여러 계산을 거쳐 문맥에 맞는 정보를 만든다.</p></div>
+<div class="step"><b>⑤ 다음 단어 고르기</b><p>다음에 올 단어 후보를 계산하고 하나를 선택한다.</p></div>
+</div>
+<p>이 과정을 여러 번 거치면서 답변을 이어 간다.</p>
+<div class="note"><b>용어 정리</b><br>토큰은 AI가 문장을 처리할 때 사용하는 작은 단위다. 임베딩은 토큰을 숫자 정보로 바꾸어 표현하는 방법이다.</div>
+</article>
+
+<article class="chapter" id="c9">
+<div class="kicker">CHAPTER 09 · SELF-ATTENTION</div>
+<h2>셀프 어텐션은<br>어떤 역할을 할까?</h2>
+<p class="lead">셀프 어텐션은 문장 속에서 어떤 단어가 다른 단어와 중요한 관계가 있는지 살펴보는 방법이다.</p>
+<p>예를 들어 “민수는 사과를 먹었다. 그것은 달콤했다.”라는 문장이 있다. 여기서 ‘그것’이 무엇인지 알려면 앞에 나온 ‘사과’를 살펴보는 것이 도움이 된다. 셀프 어텐션은 이런 단어 사이의 관계를 계산한다.</p>
+<div class="cards">
+<div class="card"><strong>Query (Q)</strong><p>어떤 정보를 찾고 싶은지 나타내는 질문표 같은 역할이다.</p></div>
+<div class="card"><strong>Key (K)</strong><p>찾고 싶은 정보와 비교하는 이름표 같은 역할이다.</p></div>
+<div class="card"><strong>Value (V)</strong><p>비교한 뒤 실제로 가져와 사용하는 정보다.</p></div>
+</div>
+<p>AI는 Query와 Key를 비교해 단어 사이의 관련성을 계산한다. 그리고 필요한 정보를 모아 문장 전체의 뜻을 더 잘 파악하도록 돕는다.</p>
+<div class="note"><b>멀티 헤드 어텐션</b><br>여러 관점에서 단어 사이의 관계를 동시에 살펴보는 방법이다.</div>
+</article>
+
+<article class="chapter" id="c10">
+<div class="kicker">CHAPTER 10 · FINAL QUESTION</div>
+<h2>셀프 어텐션 때문에<br>답변이 달라지는 걸까?</h2>
+<p class="lead">셀프 어텐션도 영향을 주지만, 답변이 달라지는 이유는 그것 하나만이 아니다.</p>
+<p>셀프 어텐션은 문장 속에서 중요한 단어와 정보를 찾는 역할을 한다. 하지만 AI마다 배운 내용과 내부 계산 방법, 검색 자료 등이 다르다. 그래서 같은 질문을 받아도 서로 다른 답을 만들 수 있다.</p>
+<h3>답변 차이를 만드는 여러 요소</h3>
+<div class="steps">
+<div class="step"><b>AI 모델</b><p>AI의 구조와 학습 결과가 다르다.</p></div>
+<div class="step"><b>질문과 대화</b><p>앞뒤 대화 내용에 따라 답이 달라질 수 있다.</p></div>
+<div class="step"><b>검색 자료</b><p>찾아본 자료와 정보가 다를 수 있다.</p></div>
+<div class="step"><b>답변 설정</b><p>단어를 선택하는 방식과 설정이 다르다.</p></div>
+</div>
+<div class="warn"><b>중요한 사실</b><br>기업들이 AI 내부 구조를 모두 공개한 것은 아니다. 따라서 특정 기술 하나 때문에 답변이 달라진다고 단정하기는 어렵다.</div>
+<div class="quote">같은 질문, 다른 답변.<br>그 차이는 AI가 배운 자료와 구조, 학습 방법, 검색 기능 등이 함께 만든 결과다.</div>
+<h3>탐구를 마치며</h3>
+<p>처음에는 AI마다 성능이 달라서 답변도 다르다고 생각했다. 하지만 조사하면서 학습 자료, AI의 구조, 검색 기능 등 여러 요소가 영향을 준다는 것을 알게 되었다. 따라서 AI의 답을 무조건 믿기보다 근거를 확인하고 다른 자료와 비교하는 태도가 중요하다.</p>
+<a href="#contents">↑ 목차로 돌아가기</a>
+</article>
+
+<section class="chapter" id="experience">
+<div class="kicker">TRY IT · 직접 체험하기</div>
+<h2>직접 해 보면 더 잘 이해돼요!</h2>
+
+<div class="activity">
+<h3>체험 1. 같은 질문, 다른 답변 찾기</h3>
+<p>아래 질문을 ChatGPT, Gemini, Grok에 똑같이 입력해 보자. 세 AI가 어떤 점에서 다르게 답하는지 비교해 보자.</p>
+<div class="note"><b>비교할 질문</b><br>“초등학생에게 인공지능을 쉽게 설명해 줘. 일상생활 예시도 하나 들어 줘.”</div>
+<button type="button" onclick="copyQuestion()">질문 복사하기</button>
+<p class="small">각 AI에 질문을 붙여 넣고 답변을 읽어 보세요.</p>
+<label for="compare">세 AI의 답변에서 발견한 차이 한 가지를 적어 보세요.</label>
+<textarea id="compare" rows="3" placeholder="예: 한 AI는 휴대폰 음성 비서를 예로 들었고..."></textarea>
+<button type="button" onclick="saveCompare()">내 생각 확인하기</button>
+<div class="result" id="compareResult" aria-live="polite"></div>
+</div>
+
+<div class="activity">
+<h3>체험 2. ‘그것’은 무엇을 가리킬까?</h3>
+<p>다음 문장을 읽어 보자.</p>
+<div class="quote">“지우는 우산을 챙겼다. 그것은 파란색이었다.”</div>
+<p>여기서 ‘그것’은 무엇을 가리킬까?</p>
+<button type="button" onclick="checkAnswer('umbrella')">우산</button>
+<button type="button" onclick="checkAnswer('jiwoo')">지우</button>
+<div class="result" id="answerResult" aria-live="polite"></div>
+<p class="small">이처럼 문장 안에서 단어들이 서로 어떤 관계인지 살피는 것이 셀프 어텐션을 이해하는 데 도움이 된다.</p>
+</div>
+</section>
+
+<section class="sources">
+<div class="kicker">REFERENCES</div>
+<h2>참고 자료 · 더 깊이 읽기</h2>
+<p>잡지의 기술 설명과 서비스 기능을 확인할 때 참고할 수 있는 공식 자료와 연구 논문이다. 서비스 기능은 업데이트에 따라 달라질 수 있다.</p>
+<ol>
+<li><a href="https://help.openai.com/ko-kr/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener">OpenAI 도움말 — ChatGPT로 웹 검색하기</a></li>
+<li><a href="https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed" target="_blank" rel="noopener">OpenAI — How ChatGPT and our foundation models are developed</a></li>
+<li><a href="https://gemini.google/overview/deep-research/" target="_blank" rel="noopener">Google Gemini — Deep Research</a></li>
+<li><a href="https://help.x.com/en/using-x/about-grok" target="_blank" rel="noopener">X Help Center — About Grok</a></li>
+<li><a href="https://docs.x.ai/developers/tools/x-search" target="_blank" rel="noopener">xAI Developer Docs — X Search</a></li>
+<li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al. (2017), Attention Is All You Need</a></li>
+<li><a href="https://nlp.seas.harvard.edu/annotated-transformer/" target="_blank" rel="noopener">The Annotated Transformer — Harvard NLP</a></li>
+</ol>
+<div class="note"><b>탐구 키워드</b><br>인공지능 · 머신러닝 · 딥러닝 · 생성형 AI · 정렬 · RAG · 트랜스포머 · 임베딩 · 셀프 어텐션</div>
+</section>
+
+<footer class="footer">AI INSIDE · SPECIAL ISSUE 01<br>생성형 AI의 답변 차이를 탐구하는 온라인 잡지</footer>
+</div>
+
+<script>
+const question = "초등학생에게 인공지능을 쉽게 설명해 줘. 일상생활 예시도 하나 들어 줘.";
+
+function copyQuestion(){
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(question).then(()=>{
+document.getElementById('compareResult').textContent='질문을 복사했어요! 세 AI에 똑같이 붙여 넣어 보세요.'
+}).catch(()=>{
+document.getElementById('compareResult').textContent=question
+})
+}else{
+document.getElementById('compareResult').textContent=question
+}
+}
+
+function saveCompare(){
+const v=document.getElementById('compare').value.trim();
+document.getElementById('compareResult').textContent=v?'좋아요! 서로 다른 답을 비교해 본 것이 이번 탐구의 핵심이에요.':'먼저 세 AI의 답변에서 다른 점을 한 가지 적어 보세요.'
+}
+
+function checkAnswer(v){
+document.getElementById('answerResult').textContent=v==='umbrella'?'정답이에요! ‘그것’은 앞에 나온 ‘우산’을 가리켜요.':'다시 생각해 보세요. 파란색일 수 있는 물건은 무엇일까요?'
+}
+</script>
+</body>
+</html>
